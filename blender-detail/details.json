@@ -1,0 +1,69 @@
+{
+  "version": "DETAIL-01／V16G",
+  "notes": [
+    "直接讀取 Blender 成功校區 Scene01，保留來源幾何、不重新用 Three.js 建白模。",
+    "單館查看，不是共同地圖座標。網頁材質不等同 Cycles，也未烘焙程序性細節。"
+  ],
+  "details": [
+    {
+      "slug": "ciis",
+      "name": "計網中心",
+      "source": "Blender V16G｜成功校區逐棟詳模",
+      "scope": "外觀、二樓外梯及側牆。",
+      "bytes": 1683208,
+      "sourceMeshes": 171,
+      "triangles": 35248,
+      "distinctBaseColors": 37,
+      "sha256": "8e04cc5f8b6f7962434c72d56837fddf892306c4c0128247f8bb657e35f6c0a5",
+      "coordinateMode": "standalone-local-center; not surveyed or georeferenced",
+      "file": "ciis.glb",
+      "poster": "ciis.png",
+      "posterLabel": "V15W 計中外梯現有成果"
+    },
+    {
+      "slug": "main-library",
+      "name": "總圖書館",
+      "source": "Blender V16G｜成功校區逐棟詳模",
+      "scope": "外觀與工學大道側局部廣階；非全館內部。",
+      "bytes": 2476144,
+      "sourceMeshes": 15,
+      "triangles": 40773,
+      "distinctBaseColors": 12,
+      "sha256": "7fb8e68e0dee6f455f6fda6c4c16da9928652fd697f5ce420aa9880be1f31af1",
+      "coordinateMode": "standalone-local-center; not surveyed or georeferenced",
+      "file": "main-library.glb",
+      "poster": "main-library.jpg",
+      "posterLabel": "V6 總圖主入口參考"
+    },
+    {
+      "slug": "library-guardhouse",
+      "name": "總圖後側警衛室",
+      "source": "Blender V16G｜成功校區逐棟詳模",
+      "scope": "警衛室外觀；不表示周邊通行已驗收。",
+      "bytes": 594996,
+      "sourceMeshes": 11,
+      "triangles": 12756,
+      "distinctBaseColors": 11,
+      "sha256": "1776bf35804f5c1a83252959775171f6a2960f7489924a1311c513937f3dd157",
+      "coordinateMode": "standalone-local-center; not surveyed or georeferenced",
+      "file": "library-guardhouse.glb",
+      "poster": "library-guardhouse.jpg",
+      "posterLabel": "V6 總圖後側參考"
+    },
+    {
+      "slug": "daxinyuan",
+      "name": "大新園東亭",
+      "source": "Blender V16G｜成功校區逐棟詳模",
+      "scope": "東亭獨立詳模；Web 版未烘木梁細紋。",
+      "bytes": 104716,
+      "sourceMeshes": 9,
+      "triangles": 1764,
+      "distinctBaseColors": 9,
+      "sha256": "7aa2b0b3b0345247d943921a20f3bd8ee0afc670a01226a0220f12af10f71f0f",
+      "coordinateMode": "standalone-local-center; not surveyed or georeferenced",
+      "file": "daxinyuan.glb",
+      "poster": "daxinyuan.png",
+      "posterLabel": "V16G 東亭材質成果"
+    }
+  ]
+}
