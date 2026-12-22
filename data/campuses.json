@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "overview": "assets/overview.glb",
-  "version": "WEB-02／V16G 連走",
+  "version": "成功校區｜Blender 詳模漫遊",
   "revision": "R4E01C01",
   "notes": [
     "8 校區已有地理底模，0 校區整區完成實景驗收。",
@@ -43,7 +43,6 @@
     {
       "name": "成功校區｜Blender 詳模",
       "slug": "chengkung",
-      "url": "assets/scene01-success-walk.glb",
       "status": "partial",
       "integrated": true,
       "coordinateMode": "V16G Scene01 local metres: +X, +Y up, -Z from Blender +X,+Y,+Z; no offset; independent from EPSG:3826 overview",
@@ -59,22 +58,10 @@
         209
       ],
       "notes": [
-        "計中、大新園東亭、總圖、總圖後側警衛室是同一份 Blender 模型，可沿線走近，不會切到單棟頁。",
-        "經模型檢查的路線約 357 公尺，依序經過四處。含既有地表，不全是人行道；路線外尚未驗證。",
-        "成功校區詳模區沒有和八校區總覽接軌；網頁材質、周邊細節有簡化。"
+        "成功校區使用 Blender 詳模，保留原有建物、草木、街道與周圍環境。",
+        "由計網中心經大新園、總圖後側到警衛室的導覽約 358 公尺。不是全區實地無障礙驗證。",
+        "成功校區詳模與八校區底圖仍使用不同座標，校區之間不能連續步行。"
       ],
-      "assetSha256": "d407462c34d61f6bf8e5fed1d557925805d1b51101497aefa63c5feb6e02f8fc",
-      "bytes": 16322820,
-      "drawCalls": 123,
-      "triangles": 297130,
-      "sourceGroups": {
-        "ciis": 35248,
-        "main-library": 40773,
-        "guardhouse": 12756,
-        "daxinyuan": 1764,
-        "original-roads-paving-surface": 87589,
-        "existing-context-web-subset": 119000
-      },
       "spawn": [
         23,
         1.97,
@@ -87,7 +74,7 @@
           "from": "ciis",
           "to": "daxinyuan",
           "widthM": 0.48,
-          "radiusM": 0.12,
+          "radiusM": 0.24,
           "points": [
             [
               23,
@@ -546,8 +533,8 @@
           "name": "大新園東亭外面 → 總圖後側外面",
           "from": "daxinyuan",
           "to": "main-library",
-          "widthM": 0.48,
-          "radiusM": 0.12,
+          "widthM": 0.42,
+          "radiusM": 0.21,
           "points": [
             [
               111,
@@ -880,29 +867,129 @@
               56
             ],
             [
+              172.25,
+              1.81,
+              56.25
+            ],
+            [
+              172.5,
+              1.81,
+              56.5
+            ],
+            [
+              172.75,
+              1.81,
+              56.75
+            ],
+            [
               173,
               1.81,
               57
             ],
             [
+              173.25,
+              1.81,
+              57.25
+            ],
+            [
+              173.5,
+              1.81,
+              57.5
+            ],
+            [
+              173.75,
+              1.81,
+              57.75
+            ],
+            [
               174,
+              1.81,
+              57.75
+            ],
+            [
+              174.25,
               1.81,
               58
             ],
             [
+              174.5,
+              1.81,
+              58
+            ],
+            [
+              174.75,
+              1.81,
+              58.25
+            ],
+            [
               175,
+              1.81,
+              58.5
+            ],
+            [
+              175.25,
+              1.81,
+              58.75
+            ],
+            [
+              175.5,
               1.81,
               59
             ],
             [
+              175.75,
+              1.81,
+              59.25
+            ],
+            [
               176,
+              1.81,
+              59.5
+            ],
+            [
+              176.25,
+              1.81,
+              59.75
+            ],
+            [
+              176.5,
               1.81,
               60
             ],
             [
+              176.75,
+              1.81,
+              60.25
+            ],
+            [
               177,
               1.81,
+              60.5
+            ],
+            [
+              177.25,
+              1.81,
+              60.75
+            ],
+            [
+              177.5,
+              1.81,
               61
+            ],
+            [
+              177.75,
+              1.81,
+              61.25
+            ],
+            [
+              177.75,
+              1.81,
+              61.5
+            ],
+            [
+              177.75,
+              1.81,
+              61.75
             ],
             [
               178,
@@ -1570,14 +1657,14 @@
               182
             ]
           ],
-          "lengthM": 235.35
+          "lengthM": 235.64
         },
         {
           "name": "總圖後側外面 → 總圖後側警衛室外面",
           "from": "main-library",
           "to": "library-guardhouse",
           "widthM": 0.48,
-          "radiusM": 0.12,
+          "radiusM": 0.24,
           "points": [
             [
               226,
@@ -1711,7 +1798,8 @@
             1.97,
             21
           ],
-          "headingY": -90.0
+          "headingY": -90.0,
+          "orbitTarget": "ciis"
         },
         {
           "name": "大新園東亭",
@@ -1720,7 +1808,8 @@
             1.8815,
             20
           ],
-          "headingY": -135.0
+          "headingY": -135.0,
+          "orbitTarget": "daxinyuan"
         },
         {
           "name": "總圖後側",
@@ -1729,7 +1818,8 @@
             1.836,
             182
           ],
-          "headingY": -90.0
+          "headingY": -90.0,
+          "orbitTarget": "main-library"
         },
         {
           "name": "後側警衛室",
@@ -1738,9 +1828,13 @@
             1.826,
             190
           ],
-          "headingY": 45.0
+          "headingY": 45.0,
+          "orbitTarget": "guardhouse"
         }
-      ]
+      ],
+      "nativeManifest": "data/native-tiles.json",
+      "nativeWalkQA": true,
+      "routeRevision": "R3-tree-detour"
     },
     {
       "name": "自強校區",

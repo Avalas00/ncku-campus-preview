@@ -1,0 +1,1833 @@
+{
+  "version": "V16G Scene01 original desktop geometry",
+  "sourceMeshes": 12194,
+  "sourceTriangles": 3512918,
+  "tileSizeM": 85,
+  "axis": "glTF maps Blender [x,y,z] to [x,z,-y]; no translation",
+  "notes": [
+    "Only library plaza procedural albedo restored (3,795 unchanged tris). Brick atlas rejected after visual QA, so original unbaked web brick retained. No Cycles lighting bake or private photos."
+  ],
+  "tiles": [
+    {
+      "url": "assets/scene01/t-7_6--native--00.glb",
+      "cell": [
+        -7,
+        6
+      ],
+      "layer": "native",
+      "bounds": [
+        -517.7857666015625,
+        512.40380859375,
+        -516.37548828125,
+        513.478759765625
+      ],
+      "sourceMeshes": 1,
+      "triangles": 158,
+      "bytes": 13856,
+      "sha256": "7768ca025a8c37683fc8584b4b4e6f31608b807b699c6149017d72ec0d24fe4c"
+    },
+    {
+      "url": "assets/scene01/t-5_-1--native--00.glb",
+      "cell": [
+        -5,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        -368.3898620605469,
+        -54.61505889892578,
+        -367.0889587402344,
+        -53.31383514404297
+      ],
+      "sourceMeshes": 1,
+      "triangles": 158,
+      "bytes": 13860,
+      "sha256": "7714892f09a4f4144723287749fd4d9514d1924a1ecaa3c001c30cf4fdcde05f"
+    },
+    {
+      "url": "assets/scene01/t-5_3--native--00.glb",
+      "cell": [
+        -5,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        -340.5412902832031,
+        333.5767822265625,
+        -339.8699035644531,
+        338.03814697265625
+      ],
+      "sourceMeshes": 1,
+      "triangles": 80,
+      "bytes": 7732,
+      "sha256": "7eb53cec1efef3a3c306bb65b71ecb4487699c17e162bc0ce544e673376a74c0"
+    },
+    {
+      "url": "assets/scene01/t-4_-1--native--00.glb",
+      "cell": [
+        -4,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        -327.42047119140625,
+        -52.14491653442383,
+        -270.1731262207031,
+        -47.32075119018555
+      ],
+      "sourceMeshes": 3,
+      "triangles": 258,
+      "bytes": 24024,
+      "sha256": "3f1ab5e0a4b2a3c343ce37f0b6bca6fc6edfb602738e782727025e25ca22fe51"
+    },
+    {
+      "url": "assets/scene01/t-4_0--native--00.glb",
+      "cell": [
+        -4,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        -258.7409362792969,
+        84.04300689697266,
+        -257.7350158691406,
+        85.46073150634766
+      ],
+      "sourceMeshes": 1,
+      "triangles": 158,
+      "bytes": 13856,
+      "sha256": "22187e622a06ae75dc664abec8c6386cecf483afdd4d49b2e010baa431d65fc5"
+    },
+    {
+      "url": "assets/scene01/t-4_1--native--00.glb",
+      "cell": [
+        -4,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        -261.0621337890625,
+        108.1375503540039,
+        -259.79254150390625,
+        109.4665298461914
+      ],
+      "sourceMeshes": 1,
+      "triangles": 158,
+      "bytes": 13856,
+      "sha256": "ed5fc0eb1f0227b723bed8441012a52aa55fb576e5076f3b7ac326090100042e"
+    },
+    {
+      "url": "assets/scene01/t-4_3--native--00.glb",
+      "cell": [
+        -4,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        -339.6482849121094,
+        320.83013916015625,
+        -293.5816345214844,
+        325.2915954589844
+      ],
+      "sourceMeshes": 2,
+      "triangles": 100,
+      "bytes": 10400,
+      "sha256": "037f0b7ef4f09122629e8aa7b2555bf22cb54ac96b91cbfb846ff2a156398f17"
+    },
+    {
+      "url": "assets/scene01/t-4_4--native--00.glb",
+      "cell": [
+        -4,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        -305.35791015625,
+        338.59613037109375,
+        -303.55792236328125,
+        342.796142578125
+      ],
+      "sourceMeshes": 2,
+      "triangles": 60,
+      "bytes": 7288,
+      "sha256": "e5fe5021c12a4d205a1a553b71a51e09a1f240c81e96ff48ba13e4f2fdee726d"
+    },
+    {
+      "url": "assets/scene01/t-4_6--native--00.glb",
+      "cell": [
+        -4,
+        6
+      ],
+      "layer": "native",
+      "bounds": [
+        -266.3709411621094,
+        558.373291015625,
+        -261.6373596191406,
+        570.9906005859375
+      ],
+      "sourceMeshes": 2,
+      "triangles": 160,
+      "bytes": 14468,
+      "sha256": "50a6dcce26892fd65201ff704ed6a296985a036b1ac44dbfa2ad60aafebb0135"
+    },
+    {
+      "url": "assets/scene01/t-3_-3--native--00.glb",
+      "cell": [
+        -3,
+        -3
+      ],
+      "layer": "native",
+      "bounds": [
+        -196.79656982421875,
+        -197.48680114746094,
+        -192.35545349121094,
+        -196.429931640625
+      ],
+      "sourceMeshes": 1,
+      "triangles": 80,
+      "bytes": 7744,
+      "sha256": "9d7091e0e4678f1c7c62a459a7b6f5bd894507e77bec2fd3c2a253972b5c19ad"
+    },
+    {
+      "url": "assets/scene01/t-3_-2--native--00.glb",
+      "cell": [
+        -3,
+        -2
+      ],
+      "layer": "native",
+      "bounds": [
+        -211.0628662109375,
+        -159.16651916503906,
+        -198.40927124023438,
+        -99.72559356689453
+      ],
+      "sourceMeshes": 3,
+      "triangles": 120,
+      "bytes": 12840,
+      "sha256": "d431c00a5e7e8df6002d71a8e4642d03fbe857b2014dae41e99def79b9ff30cd"
+    },
+    {
+      "url": "assets/scene01/t-3_-1--native--00.glb",
+      "cell": [
+        -3,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        -221.0975341796875,
+        -55.719547271728516,
+        -163.78565979003906,
+        24.20117950439453
+      ],
+      "sourceMeshes": 182,
+      "triangles": 6214,
+      "bytes": 652812,
+      "sha256": "acd49db2991b0ca7575fc9d7247326540ee43cf1d09bfd89129f7dea652c9029"
+    },
+    {
+      "url": "assets/scene01/t-3_-1--vegetation--00.glb",
+      "cell": [
+        -3,
+        -1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -200.43699645996094,
+        -24.57785987854004,
+        -191.83782958984375,
+        -16.39291000366211
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113684,
+      "sha256": "8942b451b2ba4780e67fc4a9eed995a97553e04d9cd83045e2d5d9cbc51febcc"
+    },
+    {
+      "url": "assets/scene01/t-3_0--native--00.glb",
+      "cell": [
+        -3,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        -204.4326629638672,
+        0.8829894661903381,
+        -167.9014892578125,
+        71.95365142822266
+      ],
+      "sourceMeshes": 182,
+      "triangles": 5706,
+      "bytes": 557456,
+      "sha256": "b30ddecd882a21a6405009faf6090b8bf96c1d91992e88060dfcba6dfa77ab44"
+    },
+    {
+      "url": "assets/scene01/t-3_0--vegetation--00.glb",
+      "cell": [
+        -3,
+        0
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -209.49191284179688,
+        18.074430465698242,
+        -165.93812561035156,
+        62.749568939208984
+      ],
+      "sourceMeshes": 2,
+      "triangles": 12120,
+      "bytes": 860996,
+      "sha256": "ad9d8a614880770c7ee804db7bd6f445d45fb270a017eeca9daaef18c1d5599b"
+    },
+    {
+      "url": "assets/scene01/t-3_1--native--00.glb",
+      "cell": [
+        -3,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        -248.20875549316406,
+        50.291839599609375,
+        -162.53475952148438,
+        168.7969970703125
+      ],
+      "sourceMeshes": 26,
+      "triangles": 14324,
+      "bytes": 392004,
+      "sha256": "3636a5760ec9d1bdb8d19f39fa2773d2532ef179e9162a478966389e76693296"
+    },
+    {
+      "url": "assets/scene01/t-3_1--vegetation--00.glb",
+      "cell": [
+        -3,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -186.4352569580078,
+        133.5863494873047,
+        -171.5633087158203,
+        148.31820678710938
+      ],
+      "sourceMeshes": 1,
+      "triangles": 10476,
+      "bytes": 749632,
+      "sha256": "e4a440d0d41a820979d15996673b4d590d472393266fc5642866800a3466186a"
+    },
+    {
+      "url": "assets/scene01/t-3_2--native--00.glb",
+      "cell": [
+        -3,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        -236.69970703125,
+        174.7996368408203,
+        -155.63424682617188,
+        307.8809814453125
+      ],
+      "sourceMeshes": 382,
+      "triangles": 34337,
+      "bytes": 2505636,
+      "sha256": "a0ca43c10e66168b3bc46420018f09a05da59baabd6555c44f8e3ac915d99fbd"
+    },
+    {
+      "url": "assets/scene01/t-3_2--vegetation--00.glb",
+      "cell": [
+        -3,
+        2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -220.9416046142578,
+        217.05369567871094,
+        -212.04605102539062,
+        225.6529541015625
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113672,
+      "sha256": "9f08c739d2f2ef147719dd7aaab5c8cd2e3aa7f2d25544ca3a94c73d1d514481"
+    },
+    {
+      "url": "assets/scene01/t-3_3--native--00.glb",
+      "cell": [
+        -3,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        -243.71437072753906,
+        252.52923583984375,
+        -169.3838348388672,
+        338.4546203613281
+      ],
+      "sourceMeshes": 637,
+      "triangles": 15407,
+      "bytes": 1763116,
+      "sha256": "a5f19f075ee7428170a743c22ad4e366b5ddcff8fbe893e6d174c81e7e2a9392"
+    },
+    {
+      "url": "assets/scene01/t-3_3--vegetation--00.glb",
+      "cell": [
+        -3,
+        3
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -197.32749938964844,
+        308.4543762207031,
+        -189.38096618652344,
+        315.1943664550781
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113684,
+      "sha256": "66755aeb85dda285aa26bf4844f9a03f3dacf2a5a1f2a57ad80cf3fa36ee9f81"
+    },
+    {
+      "url": "assets/scene01/t-3_4--native--00.glb",
+      "cell": [
+        -3,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        -244.46449279785156,
+        341.2109069824219,
+        -242.16366577148438,
+        362.9565124511719
+      ],
+      "sourceMeshes": 2,
+      "triangles": 238,
+      "bytes": 21340,
+      "sha256": "ffb2b444ff0465d2fbaadd7e3cc8fa671c0fe6a8be805ff6d4c17f3122ad0384"
+    },
+    {
+      "url": "assets/scene01/t-2_-1--native--00.glb",
+      "cell": [
+        -2,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        -170.1782684326172,
+        -32.13466262817383,
+        -84.9676742553711,
+        27.663061141967773
+      ],
+      "sourceMeshes": 851,
+      "triangles": 18754,
+      "bytes": 2230644,
+      "sha256": "ea7ec758230ddc308d361865043ac3e90adc7f4c1794a23314c2ab08826fb612"
+    },
+    {
+      "url": "assets/scene01/t-2_0--native--00.glb",
+      "cell": [
+        -2,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        -170.03863525390625,
+        -0.09466901421546936,
+        -60.73379898071289,
+        98.78953552246094
+      ],
+      "sourceMeshes": 873,
+      "triangles": 20359,
+      "bytes": 2312676,
+      "sha256": "c8e994e80f6683fa2e76f079920ed2161048ff745b9669b95f3e2a67f2dfbe67"
+    },
+    {
+      "url": "assets/scene01/t-2_0--vegetation--00.glb",
+      "cell": [
+        -2,
+        0
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -131.5343017578125,
+        31.810958862304688,
+        -81.57660675048828,
+        68.35554504394531
+      ],
+      "sourceMeshes": 5,
+      "triangles": 8220,
+      "bytes": 540004,
+      "sha256": "cc7edc376ba25cb86d745d9a929d442059436ce05e1a197a10c01daba70e29f9"
+    },
+    {
+      "url": "assets/scene01/t-2_1--native--00.glb",
+      "cell": [
+        -2,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        -172.89865112304688,
+        53.18436813354492,
+        -84.778564453125,
+        170.38316345214844
+      ],
+      "sourceMeshes": 218,
+      "triangles": 36283,
+      "bytes": 2481116,
+      "sha256": "2f0693df42a67877fe29d24416c1b6c61afe8aa28a015a74bec8194afb0679f5"
+    },
+    {
+      "url": "assets/scene01/t-2_1--vegetation--00.glb",
+      "cell": [
+        -2,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -163.64617919921875,
+        83.2001724243164,
+        -80.87700653076172,
+        174.36717224121094
+      ],
+      "sourceMeshes": 13,
+      "triangles": 51460,
+      "bytes": 3663944,
+      "sha256": "a40471737780001fd279a7c65978b72b54af00d512969e004626b3f83e9be142"
+    },
+    {
+      "url": "assets/scene01/t-2_2--native--00.glb",
+      "cell": [
+        -2,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        -170.00062561035156,
+        169.51573181152344,
+        -79.69309997558594,
+        255.12847900390625
+      ],
+      "sourceMeshes": 132,
+      "triangles": 19627,
+      "bytes": 1281808,
+      "sha256": "108290adab07932ac3d7037f7b06467cbca0d2cc92826a2d646d7922f79af4db"
+    },
+    {
+      "url": "assets/scene01/t-2_2--vegetation--00.glb",
+      "cell": [
+        -2,
+        2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -155.9921417236328,
+        177.3219757080078,
+        -99.10443878173828,
+        247.2147216796875
+      ],
+      "sourceMeshes": 8,
+      "triangles": 14240,
+      "bytes": 1004736,
+      "sha256": "ed1956e987c79298f4b9db9b71ab2064a7764911c180d5fb9e5f72524b6dd649"
+    },
+    {
+      "url": "assets/scene01/t-2_3--native--00.glb",
+      "cell": [
+        -2,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        -167.49282836914062,
+        253.564208984375,
+        -84.0396957397461,
+        339.010009765625
+      ],
+      "sourceMeshes": 101,
+      "triangles": 6382,
+      "bytes": 558376,
+      "sha256": "e19cd501f828458af953df01abe779a8b7b8b4d00dcde0d296270c0929095f08"
+    },
+    {
+      "url": "assets/scene01/t-2_3--vegetation--00.glb",
+      "cell": [
+        -2,
+        3
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -160.28125,
+        259.6217956542969,
+        -104.5199966430664,
+        309.3900146484375
+      ],
+      "sourceMeshes": 5,
+      "triangles": 7416,
+      "bytes": 469728,
+      "sha256": "bad5ca8e6715975246fdbd3af334dcb9df60b827089f02fc15116ea0b2a2e2dc"
+    },
+    {
+      "url": "assets/scene01/t-1_-1--native--00.glb",
+      "cell": [
+        -1,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        -84.74501037597656,
+        -41.48619079589844,
+        15.0,
+        9.734999656677246
+      ],
+      "sourceMeshes": 424,
+      "triangles": 23578,
+      "bytes": 1510224,
+      "sha256": "985924915a27e586a0284c46d328d58c4532332e4b4af30dade1bea1ae8fa7f4"
+    },
+    {
+      "url": "assets/scene01/t-1_-1--vegetation--00.glb",
+      "cell": [
+        -1,
+        -1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -44.58368682861328,
+        -24.990514755249023,
+        -35.74872970581055,
+        -15.834528923034668
+      ],
+      "sourceMeshes": 1,
+      "triangles": 10476,
+      "bytes": 749608,
+      "sha256": "5534c64c837f59311913c95a5f7e0123004bf38076dcd6e065974aee41fea829"
+    },
+    {
+      "url": "assets/scene01/t-1_0--native--00.glb",
+      "cell": [
+        -1,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        -130.24119567871094,
+        -27.391639709472656,
+        22.519746780395508,
+        84.41754913330078
+      ],
+      "sourceMeshes": 338,
+      "triangles": 37723,
+      "bytes": 2481588,
+      "sha256": "5801fa768d2625ac144212c6da9e8856fc602b8bb4c024c7748b5e4bd9cf9079"
+    },
+    {
+      "url": "assets/scene01/t-1_0--vegetation--00.glb",
+      "cell": [
+        -1,
+        0
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -56.236331939697266,
+        12.691288948059082,
+        20.24153709411621,
+        66.00458526611328
+      ],
+      "sourceMeshes": 13,
+      "triangles": 117228,
+      "bytes": 9057388,
+      "sha256": "fa748f6a35fc7280ebbb2442dccd08d9c7495366517be3e90df600271e2c7edd"
+    },
+    {
+      "url": "assets/scene01/t-1_1--native--00.glb",
+      "cell": [
+        -1,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        -112.19295501708984,
+        58.706939697265625,
+        14.597785949707031,
+        172.4093475341797
+      ],
+      "sourceMeshes": 280,
+      "triangles": 62508,
+      "bytes": 3439036,
+      "sha256": "e701d1f210132345cb345b9ffcaae913fa474eb4e90a929cfb6937cbcee51ae1"
+    },
+    {
+      "url": "assets/scene01/t-1_1--vegetation--00.glb",
+      "cell": [
+        -1,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -81.51778411865234,
+        153.17019653320312,
+        0.9341604709625244,
+        172.53445434570312
+      ],
+      "sourceMeshes": 8,
+      "triangles": 54208,
+      "bytes": 3883624,
+      "sha256": "9df7eefc3146037515aff81028514573636f9c383268c2555c19eb3143923785"
+    },
+    {
+      "url": "assets/scene01/t-1_2--native--00.glb",
+      "cell": [
+        -1,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        -80.4813232421875,
+        170.3010711669922,
+        6.0,
+        292.57501220703125
+      ],
+      "sourceMeshes": 23,
+      "triangles": 17706,
+      "bytes": 1198816,
+      "sha256": "976706ca815c9ef8cb0e9504ef19b9381b2aa0bca0f0836252cc0e12302ede1d"
+    },
+    {
+      "url": "assets/scene01/t-1_2--vegetation--00.glb",
+      "cell": [
+        -1,
+        2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -83.59123992919922,
+        162.1352081298828,
+        -2.6958489418029785,
+        253.15782165527344
+      ],
+      "sourceMeshes": 15,
+      "triangles": 35880,
+      "bytes": 2504580,
+      "sha256": "a3e6b648b9209c95eab83d86953282a4821bd2f14b0dfa7dd7f551678434c4be"
+    },
+    {
+      "url": "assets/scene01/t-1_3--native--00.glb",
+      "cell": [
+        -1,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        -97.0450668334961,
+        194.9982452392578,
+        29.200000762939453,
+        349.00177001953125
+      ],
+      "sourceMeshes": 123,
+      "triangles": 61738,
+      "bytes": 2464200,
+      "sha256": "4e16274345967567737dc99e675572ff6de6b3d3c18ea68d7337054b6067eb90"
+    },
+    {
+      "url": "assets/scene01/t-1_3--vegetation--00.glb",
+      "cell": [
+        -1,
+        3
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -39.73905563354492,
+        252.844970703125,
+        -4.1304931640625,
+        333.4273681640625
+      ],
+      "sourceMeshes": 5,
+      "triangles": 8220,
+      "bytes": 532020,
+      "sha256": "641320013bdeb6d469f14c21009a5d54298afd77af81e9bbfc5b63179e1389e1"
+    },
+    {
+      "url": "assets/scene01/t-1_4--native--00.glb",
+      "cell": [
+        -1,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        -24.389371871948242,
+        342.98193359375,
+        -16.552032470703125,
+        363.5057067871094
+      ],
+      "sourceMeshes": 4,
+      "triangles": 120,
+      "bytes": 13576,
+      "sha256": "d5ee0b7c4ccf827409ea61b357f2be345092138f99c7a9861223e28475d69bfb"
+    },
+    {
+      "url": "assets/scene01/t0_-1--native--00.glb",
+      "cell": [
+        0,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        36.39250564575195,
+        -23.30226707458496,
+        84.82210540771484,
+        -6.654808521270752
+      ],
+      "sourceMeshes": 362,
+      "triangles": 159960,
+      "bytes": 3838488,
+      "sha256": "ab5603399bf7bd49856cdbe58be2c84b0f3506a008609c58246348eda54689fb"
+    },
+    {
+      "url": "assets/scene01/t0_-1--native--01.glb",
+      "cell": [
+        0,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        -15.460000038146973,
+        -28.141319274902344,
+        94.0,
+        4.258883476257324
+      ],
+      "sourceMeshes": 350,
+      "triangles": 53865,
+      "bytes": 1841196,
+      "sha256": "a4fb5c00a813d5b3d2fa47c539fbf027aae919232600fc6cd10b79b44f098699"
+    },
+    {
+      "url": "assets/scene01/t0_-1--vegetation--00.glb",
+      "cell": [
+        0,
+        -1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        37.3587532043457,
+        -26.980812072753906,
+        83.12312316894531,
+        0.3569682240486145
+      ],
+      "sourceMeshes": 4,
+      "triangles": 24240,
+      "bytes": 1707484,
+      "sha256": "b3d5032b6f9fc6af5de5e76732ce4f7242b83bf87933c272f978320990c545c4"
+    },
+    {
+      "url": "assets/scene01/t0_0--native--00.glb",
+      "cell": [
+        0,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        -12.617500305175781,
+        -5.789999961853027,
+        92.1500015258789,
+        108.4181137084961
+      ],
+      "sourceMeshes": 167,
+      "triangles": 84378,
+      "bytes": 3818688,
+      "sha256": "e366c3511d3a5dd00d3a1a299953943ee7b7956e2a2aaa2495480f864b7cddb9"
+    },
+    {
+      "url": "assets/scene01/t0_0--network--00.glb",
+      "cell": [
+        0,
+        0
+      ],
+      "layer": "network",
+      "bounds": [
+        -1600.0,
+        -1600.0,
+        1600.0,
+        1600.0
+      ],
+      "sourceMeshes": 12,
+      "triangles": 81707,
+      "bytes": 3558136,
+      "sha256": "031bf9505aa8bdc6ecd8b312b711214ec6e8e2716a0adef9255d4ec466f5b03b"
+    },
+    {
+      "url": "assets/scene01/t0_0--vegetation--00.glb",
+      "cell": [
+        0,
+        0
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        7.459814071655273,
+        3.730839252471924,
+        59.86895751953125,
+        87.48021697998047
+      ],
+      "sourceMeshes": 6,
+      "triangles": 45192,
+      "bytes": 3120856,
+      "sha256": "f4625243a340690f48c9a4c94a0d3442f25bd9e6129bacf3149211e2392c130d"
+    },
+    {
+      "url": "assets/scene01/t0_1--native--00.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        0.1023855209350586,
+        86.82796478271484,
+        43.3088493347168,
+        161.39822387695312
+      ],
+      "sourceMeshes": 115,
+      "triangles": 130696,
+      "bytes": 3334148,
+      "sha256": "56cf7880a60bb28d7f27d82ca6cc76792b5c4c73781899a5dfac987005fab246"
+    },
+    {
+      "url": "assets/scene01/t0_1--native--01.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        -0.3303184509277344,
+        83.04352569580078,
+        74.61450958251953,
+        168.91453552246094
+      ],
+      "sourceMeshes": 109,
+      "triangles": 88362,
+      "bytes": 3577564,
+      "sha256": "a282917fa8ca95fb8c501b2d4896601ebc7fb655e3790ff2ac82445a04d51a54"
+    },
+    {
+      "url": "assets/scene01/t0_1--vegetation--00.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        -0.7264854907989502,
+        90.24510192871094,
+        40.72256088256836,
+        164.965576171875
+      ],
+      "sourceMeshes": 5,
+      "triangles": 52380,
+      "bytes": 3592516,
+      "sha256": "e02f394fd73b60bd1967c537a875c0ba3e0d124642dfeb3124606cc9a1f9d26e"
+    },
+    {
+      "url": "assets/scene01/t0_1--vegetation--01.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        16.153676986694336,
+        125.0324935913086,
+        39.88673782348633,
+        157.38064575195312
+      ],
+      "sourceMeshes": 1,
+      "triangles": 327936,
+      "bytes": 27552816,
+      "sha256": "81ddc50d0b77a5081f5975b3f1a39c2cf949a075aa48e5ede62b8217b8851356",
+      "parts": [
+        {
+          "index": 0,
+          "offset": 0,
+          "url": "assets/scene01/t0_1--vegetation--01.81ddc50d0b77a5081f5975b3f1a39c2cf949a075aa48e5ede62b8217b8851356.part00.bin",
+          "bytes": 16777216,
+          "sha256": "38221e673289843d06b5c170a83a64f2b412ecf36998a4c9d28b25d69aae6472"
+        },
+        {
+          "index": 1,
+          "offset": 16777216,
+          "url": "assets/scene01/t0_1--vegetation--01.81ddc50d0b77a5081f5975b3f1a39c2cf949a075aa48e5ede62b8217b8851356.part01.bin",
+          "bytes": 10775600,
+          "sha256": "7824a91123630e3c15c949fd0872b35759a705b6d2dc6c4b60d9fed7ccdd7684"
+        }
+      ]
+    },
+    {
+      "url": "assets/scene01/t0_1--vegetation--02.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        27.10090446472168,
+        117.6707763671875,
+        37.7099494934082,
+        128.57119750976562
+      ],
+      "sourceMeshes": 1,
+      "triangles": 110694,
+      "bytes": 3770728,
+      "sha256": "b8c89c608967348a2748d3cc6e83d6846538c1e31a6e10365dce0ffb45a7dcfb"
+    },
+    {
+      "url": "assets/scene01/t0_1--vegetation--03.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        16.35694122314453,
+        125.195556640625,
+        39.73087692260742,
+        157.20602416992188
+      ],
+      "sourceMeshes": 1,
+      "triangles": 429600,
+      "bytes": 36092592,
+      "sha256": "d1d916f8e6539881d62fed653e8c55b638d750e1e24b0b567bbc5bf6d1d9ce57",
+      "parts": [
+        {
+          "index": 0,
+          "offset": 0,
+          "url": "assets/scene01/t0_1--vegetation--03.d1d916f8e6539881d62fed653e8c55b638d750e1e24b0b567bbc5bf6d1d9ce57.part00.bin",
+          "bytes": 16777216,
+          "sha256": "4f8643c969069954b0a1c5e0ed42954e1b12f9c252100554490dfbdccd72de03"
+        },
+        {
+          "index": 1,
+          "offset": 16777216,
+          "url": "assets/scene01/t0_1--vegetation--03.d1d916f8e6539881d62fed653e8c55b638d750e1e24b0b567bbc5bf6d1d9ce57.part01.bin",
+          "bytes": 16777216,
+          "sha256": "17a630e33475a592533698b2f841d1c91fa156615a7d07f9394fe785830c74f9"
+        },
+        {
+          "index": 2,
+          "offset": 33554432,
+          "url": "assets/scene01/t0_1--vegetation--03.d1d916f8e6539881d62fed653e8c55b638d750e1e24b0b567bbc5bf6d1d9ce57.part02.bin",
+          "bytes": 2538160,
+          "sha256": "77ed25d79f7da552d328d199342ce06594486e8301e3f781f3eb6a92f2aaf4a0"
+        }
+      ]
+    },
+    {
+      "url": "assets/scene01/t0_1--vegetation--04.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        16.396282196044922,
+        125.26829528808594,
+        39.65612030029297,
+        157.14926147460938
+      ],
+      "sourceMeshes": 1,
+      "triangles": 292240,
+      "bytes": 8620656,
+      "sha256": "73c9afa4af8cde299714374b14c8f15df9e1caa4033e69bfdc00efca4fcb1683"
+    },
+    {
+      "url": "assets/scene01/t0_1--vegetation--05.glb",
+      "cell": [
+        0,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        5.7545037269592285,
+        143.7430419921875,
+        35.068992614746094,
+        163.3476104736328
+      ],
+      "sourceMeshes": 2,
+      "triangles": 5092,
+      "bytes": 406620,
+      "sha256": "737cac4e60e8acd6bef080e48aff1b1a24f3ffbd5ab1fbd2cfc4313b0c81f713"
+    },
+    {
+      "url": "assets/scene01/t0_2--native--00.glb",
+      "cell": [
+        0,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        -6.3949995040893555,
+        178.3998260498047,
+        82.755126953125,
+        302.0260009765625
+      ],
+      "sourceMeshes": 333,
+      "triangles": 20544,
+      "bytes": 1431928,
+      "sha256": "f5e347f1e99a02a1424cdf12a3de09b1624272d4a42fa66baff3a3400154436f"
+    },
+    {
+      "url": "assets/scene01/t0_2--vegetation--00.glb",
+      "cell": [
+        0,
+        2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        4.235914707183838,
+        191.0807647705078,
+        73.62716674804688,
+        254.41697692871094
+      ],
+      "sourceMeshes": 13,
+      "triangles": 21868,
+      "bytes": 1446276,
+      "sha256": "3f5d7b73f4016f931ef7cc84fee2773fbe745269f6a0c76942dc0e08c100888f"
+    },
+    {
+      "url": "assets/scene01/t0_3--native--00.glb",
+      "cell": [
+        0,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        -38.41989517211914,
+        254.2884521484375,
+        88.09185028076172,
+        338.4249267578125
+      ],
+      "sourceMeshes": 197,
+      "triangles": 61302,
+      "bytes": 2472724,
+      "sha256": "b02a242ec2f2f1c7b86bfd211e5f2b9857957f6f749cd3c83076524e18338307"
+    },
+    {
+      "url": "assets/scene01/t0_3--vegetation--00.glb",
+      "cell": [
+        0,
+        3
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        2.40155029296875,
+        254.49191284179688,
+        43.69033432006836,
+        340.8455505371094
+      ],
+      "sourceMeshes": 5,
+      "triangles": 8220,
+      "bytes": 524020,
+      "sha256": "7d0dd4ebc952cb55aeba770786cc3535abf8e12425a613f9328b564027d43a62"
+    },
+    {
+      "url": "assets/scene01/t0_4--native--00.glb",
+      "cell": [
+        0,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        13.083027839660645,
+        340.4925231933594,
+        83.54978942871094,
+        364.00396728515625
+      ],
+      "sourceMeshes": 5,
+      "triangles": 506,
+      "bytes": 43884,
+      "sha256": "6194dec50b51717c40ce4646325e4ae1d05383069e46cd449595664dff599e08"
+    },
+    {
+      "url": "assets/scene01/t1_-1--native--00.glb",
+      "cell": [
+        1,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        84.39999389648438,
+        -18.276430130004883,
+        158.9705047607422,
+        4.753717422485352
+      ],
+      "sourceMeshes": 30,
+      "triangles": 8724,
+      "bytes": 359912,
+      "sha256": "b4a0bde282c24822fa1b118ace3746b1da3597c675f6579d9592f300580ec557"
+    },
+    {
+      "url": "assets/scene01/t1_-1--vegetation--00.glb",
+      "cell": [
+        1,
+        -1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        88.88735961914062,
+        -13.239676475524902,
+        160.58236694335938,
+        2.0098602771759033
+      ],
+      "sourceMeshes": 13,
+      "triangles": 2940,
+      "bytes": 139180,
+      "sha256": "549cbed7ae644e624de2be7cb89f2b57e0f1b9870b1e2ba552807fa5d1f62a4e"
+    },
+    {
+      "url": "assets/scene01/t1_0--native--00.glb",
+      "cell": [
+        1,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        85.6883316040039,
+        -3.5275001525878906,
+        160.8903045654297,
+        76.1716079711914
+      ],
+      "sourceMeshes": 25,
+      "triangles": 16168,
+      "bytes": 1012240,
+      "sha256": "e1e6ebadbf883d0a32c3c074f18c59a05ae28ce8df2db11d03c7c0c947c204aa"
+    },
+    {
+      "url": "assets/scene01/t1_0--vegetation--00.glb",
+      "cell": [
+        1,
+        0
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        83.73539733886719,
+        6.315351963043213,
+        166.47186279296875,
+        69.65084838867188
+      ],
+      "sourceMeshes": 24,
+      "triangles": 98928,
+      "bytes": 7179668,
+      "sha256": "d2c9e35219684f03b9ac26996cbd23f07caa0611afe99d2e6645dd00cf8d7323"
+    },
+    {
+      "url": "assets/scene01/t1_1--native--00.glb",
+      "cell": [
+        1,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        116.30628204345703,
+        87.39785766601562,
+        193.2340087890625,
+        164.67266845703125
+      ],
+      "sourceMeshes": 8,
+      "triangles": 9340,
+      "bytes": 386332,
+      "sha256": "2f030cdb9999b31b267d280181b97ba35045152c8e8b31d0e43c8b1095bebb7f"
+    },
+    {
+      "url": "assets/scene01/t1_2--native--00.glb",
+      "cell": [
+        1,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        92.51290130615234,
+        177.93594360351562,
+        168.947509765625,
+        254.94293212890625
+      ],
+      "sourceMeshes": 318,
+      "triangles": 102156,
+      "bytes": 3714596,
+      "sha256": "c0b8963f5548b08c239e6b83c2210936f751e8a19de53fe92b6e220a57da502c"
+    },
+    {
+      "url": "assets/scene01/t1_2--vegetation--00.glb",
+      "cell": [
+        1,
+        2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        83.13695526123047,
+        177.30308532714844,
+        167.27713012695312,
+        240.9486083984375
+      ],
+      "sourceMeshes": 5,
+      "triangles": 8548,
+      "bytes": 580896,
+      "sha256": "95e61a4ff96b535be70a8ecea66a4e43f35b34299534d1face9d9c8ab5a34e7b"
+    },
+    {
+      "url": "assets/scene01/t1_3--native--00.glb",
+      "cell": [
+        1,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        83.92619323730469,
+        208.94195556640625,
+        169.67442321777344,
+        340.58935546875
+      ],
+      "sourceMeshes": 990,
+      "triangles": 30853,
+      "bytes": 3076300,
+      "sha256": "81d2f479b59488a9e437f3ee58bc9839b5975c80fe2233ba7b94c5bd86dbe4e3"
+    },
+    {
+      "url": "assets/scene01/t1_3--vegetation--00.glb",
+      "cell": [
+        1,
+        3
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        80.81452941894531,
+        253.5563507080078,
+        149.56466674804688,
+        286.3515625
+      ],
+      "sourceMeshes": 2,
+      "triangles": 3288,
+      "bytes": 214248,
+      "sha256": "6a9626ba5bfddb9d896b2629ca5267ed09b6e4744acb4a77e42588db054d5017"
+    },
+    {
+      "url": "assets/scene01/t1_4--native--00.glb",
+      "cell": [
+        1,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        106.9526596069336,
+        344.58734130859375,
+        165.09576416015625,
+        358.8143005371094
+      ],
+      "sourceMeshes": 5,
+      "triangles": 534,
+      "bytes": 45152,
+      "sha256": "e9045ed466f1c501bb77f47183762b17a4ff316c1615a4dc6e0b32b549b063dd"
+    },
+    {
+      "url": "assets/scene01/t2_-2--vegetation--00.glb",
+      "cell": [
+        2,
+        -2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        240.70877075195312,
+        -151.4737091064453,
+        252.50840759277344,
+        -120.24614715576172
+      ],
+      "sourceMeshes": 2,
+      "triangles": 3288,
+      "bytes": 222256,
+      "sha256": "2d65424c0add802112bac324ed00ab8fa5de4e893d256db8e8e4c555390070e0"
+    },
+    {
+      "url": "assets/scene01/t2_-1--native--00.glb",
+      "cell": [
+        2,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        171.37315368652344,
+        -7.414462566375732,
+        242.86834716796875,
+        0.5544266700744629
+      ],
+      "sourceMeshes": 61,
+      "triangles": 1446,
+      "bytes": 129688,
+      "sha256": "72be4ca6d2803ad2c48466e8589ca8c879524dc956c29fddef1184e45ee2f928"
+    },
+    {
+      "url": "assets/scene01/t2_-1--vegetation--00.glb",
+      "cell": [
+        2,
+        -1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        227.60488891601562,
+        -9.32632827758789,
+        245.1202850341797,
+        -1.5053960084915161
+      ],
+      "sourceMeshes": 12,
+      "triangles": 1296,
+      "bytes": 25716,
+      "sha256": "59c2378356d910f3ef39cc156f68d9058c0f5d373c837edb1cf8826d4817450a"
+    },
+    {
+      "url": "assets/scene01/t2_0--native--00.glb",
+      "cell": [
+        2,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        135.18264770507812,
+        -2.67242431640625,
+        279.1946105957031,
+        73.0045166015625
+      ],
+      "sourceMeshes": 1210,
+      "triangles": 29113,
+      "bytes": 3270992,
+      "sha256": "2b80f469aa96756319c926b7cdbd1474d0bf41c3f4a68f98217539011ca2b990"
+    },
+    {
+      "url": "assets/scene01/t2_0--vegetation--00.glb",
+      "cell": [
+        2,
+        0
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        169.90748596191406,
+        55.37638854980469,
+        223.67555236816406,
+        82.93916320800781
+      ],
+      "sourceMeshes": 4,
+      "triangles": 24240,
+      "bytes": 1707464,
+      "sha256": "d2bdc1c7178d83ecc1f16a4dd9682d2b537b4aa98362bc9471fd2dd2e63986f2"
+    },
+    {
+      "url": "assets/scene01/t2_1--native--00.glb",
+      "cell": [
+        2,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        121.7426986694336,
+        78.90988159179688,
+        266.86163330078125,
+        193.87892150878906
+      ],
+      "sourceMeshes": 202,
+      "triangles": 81130,
+      "bytes": 7140012,
+      "sha256": "d1747464b0bce72fe08c2fb0b6a86ffb4032718e8c21cb0eaa50ec3df84b0769"
+    },
+    {
+      "url": "assets/scene01/t2_1--vegetation--00.glb",
+      "cell": [
+        2,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        229.1881561279297,
+        91.19475555419922,
+        243.50677490234375,
+        166.06118774414062
+      ],
+      "sourceMeshes": 3,
+      "triangles": 31428,
+      "bytes": 2225444,
+      "sha256": "d9c955cedd0bfaee313cf9a014bab0602812c88ab3ec96d2127543d83731e274"
+    },
+    {
+      "url": "assets/scene01/t2_2--native--00.glb",
+      "cell": [
+        2,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        170.21046447753906,
+        169.27879333496094,
+        266.77301025390625,
+        278.6000061035156
+      ],
+      "sourceMeshes": 293,
+      "triangles": 101137,
+      "bytes": 3911720,
+      "sha256": "62de0e0baa97020f796e13888cd8675c53329c490972d85f12f737b0bf1f2623"
+    },
+    {
+      "url": "assets/scene01/t2_2--vegetation--00.glb",
+      "cell": [
+        2,
+        2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        169.33277893066406,
+        171.72640991210938,
+        247.72012329101562,
+        212.4866485595703
+      ],
+      "sourceMeshes": 10,
+      "triangles": 127224,
+      "bytes": 9535748,
+      "sha256": "6d411be1021999342c94e3949839573846e4c47054b17fa9f08d523ce2f05410"
+    },
+    {
+      "url": "assets/scene01/t2_3--native--00.glb",
+      "cell": [
+        2,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        164.26527404785156,
+        220.75119018554688,
+        260.70245361328125,
+        355.0
+      ],
+      "sourceMeshes": 1435,
+      "triangles": 33415,
+      "bytes": 3722216,
+      "sha256": "e7d3eb8f3093f37bef54d81e84257889e9d3294296da2d9298f3aece98955d28"
+    },
+    {
+      "url": "assets/scene01/t2_3--vegetation--00.glb",
+      "cell": [
+        2,
+        3
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        186.1888427734375,
+        277.0920104980469,
+        193.85430908203125,
+        284.3792419433594
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113680,
+      "sha256": "eef932a9d76ae0718a5e156dccb31526635d20e7c5d40908516cde687213cabe"
+    },
+    {
+      "url": "assets/scene01/t2_4--native--00.glb",
+      "cell": [
+        2,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        194.6601104736328,
+        330.1272277832031,
+        253.6060028076172,
+        375.90716552734375
+      ],
+      "sourceMeshes": 13,
+      "triangles": 18252,
+      "bytes": 1414280,
+      "sha256": "26e2b0281ba21dbc3ef64a8fc373a2130569646a6616a5f5858657b1885412b3"
+    },
+    {
+      "url": "assets/scene01/t3_-2--native--00.glb",
+      "cell": [
+        3,
+        -2
+      ],
+      "layer": "native",
+      "bounds": [
+        310.7545166015625,
+        -166.9982452392578,
+        333.1388854980469,
+        -163.3004608154297
+      ],
+      "sourceMeshes": 2,
+      "triangles": 160,
+      "bytes": 14472,
+      "sha256": "7cb5c2b483f2e800ca6650c3123406a0616f7e04bdcef75e3d7bd65247608d68"
+    },
+    {
+      "url": "assets/scene01/t3_-1--native--00.glb",
+      "cell": [
+        3,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        288.1994323730469,
+        -71.80413818359375,
+        323.9053039550781,
+        -7.807126045227051
+      ],
+      "sourceMeshes": 7,
+      "triangles": 438,
+      "bytes": 41288,
+      "sha256": "b0c40240ada2399711699bd9b1850b28bd9785eb1fecc727fb9ffbece2a1bb77"
+    },
+    {
+      "url": "assets/scene01/t3_0--native--00.glb",
+      "cell": [
+        3,
+        0
+      ],
+      "layer": "native",
+      "bounds": [
+        255.3419189453125,
+        3.629157304763794,
+        318.1828308105469,
+        74.08453369140625
+      ],
+      "sourceMeshes": 427,
+      "triangles": 8880,
+      "bytes": 1081736,
+      "sha256": "a7975c664d82dae4684a89b2d51e2ec1d733bde6f71034ea63b2dfd73764f06d"
+    },
+    {
+      "url": "assets/scene01/t3_0--vegetation--00.glb",
+      "cell": [
+        3,
+        0
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        259.9906921386719,
+        78.67727661132812,
+        268.023681640625,
+        85.80159759521484
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113664,
+      "sha256": "06f11550db6da7ba2563f3c7d6410a127bd601dee465b704b88aec9d946a3bbc"
+    },
+    {
+      "url": "assets/scene01/t3_1--native--00.glb",
+      "cell": [
+        3,
+        1
+      ],
+      "layer": "native",
+      "bounds": [
+        243.1156005859375,
+        89.38158416748047,
+        271.47589111328125,
+        171.09475708007812
+      ],
+      "sourceMeshes": 223,
+      "triangles": 4950,
+      "bytes": 590092,
+      "sha256": "8afbc1ad793e96490f5a743d544f417daf7aa8adbec46c8154e03a4b1f74a401"
+    },
+    {
+      "url": "assets/scene01/t3_1--vegetation--00.glb",
+      "cell": [
+        3,
+        1
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        270.3753356933594,
+        138.632080078125,
+        276.6080017089844,
+        143.81422424316406
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113680,
+      "sha256": "f4ab0a9eda189f19ef156ee8163278dad64b622a0f577ca28f6dc7dfa22f4ccc"
+    },
+    {
+      "url": "assets/scene01/t3_2--native--00.glb",
+      "cell": [
+        3,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        245.96334838867188,
+        169.8362579345703,
+        302.4530334472656,
+        255.02455139160156
+      ],
+      "sourceMeshes": 130,
+      "triangles": 14774,
+      "bytes": 810716,
+      "sha256": "8dfa4e5e56465e798807ec6b000702726b95d12f8870bab832df3d8f0840ad33"
+    },
+    {
+      "url": "assets/scene01/t3_2--vegetation--00.glb",
+      "cell": [
+        3,
+        2
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        256.7748107910156,
+        202.04359436035156,
+        269.5128479003906,
+        214.5745849609375
+      ],
+      "sourceMeshes": 1,
+      "triangles": 10476,
+      "bytes": 749628,
+      "sha256": "aa37562b7006f92ceb342ea620844decf736cbe1738faf3a8115347561616907"
+    },
+    {
+      "url": "assets/scene01/t3_3--native--00.glb",
+      "cell": [
+        3,
+        3
+      ],
+      "layer": "native",
+      "bounds": [
+        254.66444396972656,
+        255.9077606201172,
+        299.5679626464844,
+        334.87005615234375
+      ],
+      "sourceMeshes": 157,
+      "triangles": 14444,
+      "bytes": 1267240,
+      "sha256": "46803892f557c3e2d313615b16a5400a5354266b3fa031505ce76a225b1b5568"
+    },
+    {
+      "url": "assets/scene01/t3_3--vegetation--00.glb",
+      "cell": [
+        3,
+        3
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        255.74063110351562,
+        302.6622619628906,
+        263.5063171386719,
+        310.4302978515625
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113668,
+      "sha256": "bf115247ec2a94b8cc52027194f924be47d6abbdd7257b3d47f68ce11d9dcfbb"
+    },
+    {
+      "url": "assets/scene01/t3_4--native--00.glb",
+      "cell": [
+        3,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        262.923828125,
+        368.5922546386719,
+        338.3598327636719,
+        390.518798828125
+      ],
+      "sourceMeshes": 6,
+      "triangles": 498,
+      "bytes": 44220,
+      "sha256": "b65e16d28fa9c3297451f26b05866ffd5c756ff2d50d93a8333aec06181d2b00"
+    },
+    {
+      "url": "assets/scene01/t3_4--vegetation--00.glb",
+      "cell": [
+        3,
+        4
+      ],
+      "layer": "vegetation",
+      "bounds": [
+        256.6925964355469,
+        337.77362060546875,
+        264.20556640625,
+        344.7853088378906
+      ],
+      "sourceMeshes": 1,
+      "triangles": 1644,
+      "bytes": 113672,
+      "sha256": "913417b4b58092a71db467c972272d20b9a9674fca6eef0c87e8f428d42e993b"
+    },
+    {
+      "url": "assets/scene01/t4_-1--native--00.glb",
+      "cell": [
+        4,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        410.4018859863281,
+        -31.686363220214844,
+        423.4295349121094,
+        -0.5051582455635071
+      ],
+      "sourceMeshes": 4,
+      "triangles": 220,
+      "bytes": 21380,
+      "sha256": "ae96bb64cec08c1739862c18f8d778f8789e7017c7048e91a13f4c36e2e60883"
+    },
+    {
+      "url": "assets/scene01/t4_4--native--00.glb",
+      "cell": [
+        4,
+        4
+      ],
+      "layer": "native",
+      "bounds": [
+        385.4285583496094,
+        393.7123107910156,
+        385.5085754394531,
+        394.3122863769531
+      ],
+      "sourceMeshes": 1,
+      "triangles": 20,
+      "bytes": 3060,
+      "sha256": "a1cb7360387c0e83d9f6f3fe9ef2100a9e813fd774f0dae425c7025795691b3d"
+    },
+    {
+      "url": "assets/scene01/t5_-1--native--00.glb",
+      "cell": [
+        5,
+        -1
+      ],
+      "layer": "native",
+      "bounds": [
+        434.8343505859375,
+        -4.102893829345703,
+        435.52874755859375,
+        0.3582368493080139
+      ],
+      "sourceMeshes": 1,
+      "triangles": 80,
+      "bytes": 7736,
+      "sha256": "c891209d7df84bddf7c2d970f28a633359935f04b622022f8685157ed11014f3"
+    },
+    {
+      "url": "assets/scene01/t6_2--native--00.glb",
+      "cell": [
+        6,
+        2
+      ],
+      "layer": "native",
+      "bounds": [
+        575.3956298828125,
+        214.61785888671875,
+        576.712158203125,
+        215.90249633789062
+      ],
+      "sourceMeshes": 1,
+      "triangles": 158,
+      "bytes": 13852,
+      "sha256": "9696ffa6120b3e8ec08049fe34fdab1c0463d35c232b4903ab4b00402c82e14c"
+    }
+  ]
+}
