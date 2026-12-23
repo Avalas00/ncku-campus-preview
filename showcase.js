@@ -1,0 +1,183 @@
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buildCollider,EYE} from './walk.js';
+const CAMPUSES=[['cheng-kung','成功校區','總圖書館'],['kuang-fu','光復校區','雲平大樓'],['tzu-chiang','自強校區','電機工程系館'],['li-hsing','力行校區','綠色魔法學校'],['cheng-hsing','成杏校區','成大醫院'],['ching-yeh','敬業校區','敬業三舍南棟'],['sheng-li','勝利校區','成功創新中心 旺宏館'],['dong-ning','東寧校區','東寧學生宿舍']];
+// The Blender library replaces the original one inside this box (metres, Cheng-Kung campus).
+// Its light was baked in Blender Cycles; LIGHT_SCALE undoes the 0..1 packing of that image.
+const LIBRARY={model:'./assets/founoun/library-blender.glb.gz',light:'./assets/founoun/library-light.webp',box:[30,-262,152,-125]},LIGHT_SCALE=7.670;
+const MOODS={
+  day:{top:0x3f7fb8,horizon:0xd5e6ea,land:0xb9c9b4,glow:0xfff3d6,sun:0xfff0d6,sunPower:3.3,env:.75,fill:1.5,bake:0xcfcac4,exposure:.95,lamp:0},
+  dusk:{top:0x3b5a80,horizon:0xeebd98,land:0xb08f78,glow:0xffc07a,sun:0xffc898,sunPower:3.3,env:.7,fill:1.25,bake:0xdcb394,exposure:1,lamp:.35},
+  night:{top:0x0a1630,horizon:0x2c4464,land:0x172637,glow:0x4a6288,sun:0x9db8ff,sunPower:.7,env:.6,fill:.75,bake:0x55688f,exposure:1.1,lamp:1.5}};
+const $=id=>document.getElementById(id),body=document.body,view=$('view'),label=$('label');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=matchMedia('(pointer: coarse) and (max-width: 900px)').matches;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,1,9000),SUN=new THREE.Vector3(-.55,.62,.56).normalize();
+let renderer,controls,model,data,current,job,selected,flight,tour,walk,collider,envRT,baked=[],glass=[],mood='dusk',dirty=true;
+const pressed=(box,test)=>{for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(test(b)));};
+const progress=(text,v)=>{$('load-text').textContent=text;$('load').firstChild.style.width=v*100+'%';};
+const fail=text=>{$('status').hidden=!text;$('status-text').textContent=text||'';};
+try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',logarithmicDepthBuffer:true});}catch{fail('這個瀏覽器無法顯示 3D，請改用新版 Chrome、Edge 或 Safari。');$('retry').hidden=true;}
+
+const sky=new THREE.Mesh(new THREE.SphereGeometry(6000,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:{top:{value:new THREE.Color()},horizon:{value:new THREE.Color()},glow:{value:new THREE.Color()},sun:{value:SUN}},
+  vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec3 d;uniform vec3 top,horizon,glow,sun;void main(){vec3 n=normalize(d);float h=max(n.y,0.);vec3 c=mix(horizon,top,1.-exp(-h*3.6));float s=max(dot(n,normalize(vec3(sun.x,.12,sun.z))),0.);c=mix(c,glow,.6*pow(s,5.)*exp(-h*3.));gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
+sky.material.toneMapped=false;sky.renderOrder=-1;sky.frustumCulled=false;scene.add(sky);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(5800,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial());ground.position.y=-6;scene.add(ground);
+const fill=new THREE.HemisphereLight(0xe9f2ff,0x8a7f62,1),sun=new THREE.DirectionalLight(0xffffff,1);scene.add(fill,sun,sun.target);scene.fog=new THREE.Fog(0,1,2);
+
+function setMood(id){
+  mood=id;const m=MOODS[id],u=sky.material.uniforms;u.top.value.set(m.top);u.horizon.value.set(m.horizon);u.glow.value.set(m.glow);scene.fog.color.set(m.horizon);ground.material.color.set(m.land);
+  sun.color.set(m.sun);sun.intensity=m.sunPower;fill.intensity=m.fill;renderer.toneMappingExposure=m.exposure;scene.environmentIntensity=m.env;
+  const only=new THREE.Scene(),copy=sky.clone();only.add(copy);const pm=new THREE.PMREMGenerator(renderer),rt=pm.fromScene(only,0,1,9000);pm.dispose();envRT?.dispose();envRT=rt;scene.environment=rt.texture;
+  applyMood();pressed($('moods'),b=>b.dataset.mood===id);dirty=true;
+}
+function applyMood(){
+  const tint=new THREE.Color(MOODS[mood].bake);for(const b of baked)b.material.color.copy(b.color).multiply(tint);
+  for(const g of glass){g.emissive.set(0xffb866);g.emissiveIntensity=MOODS[mood].lamp*g.userData.lit;}
+}
+// Models are gzip-compressed (about a quarter of the size) and unpacked in the browser.
+async function fetchModel(url,signal,step){
+  const res=await fetch(url,{signal});if(!res.ok)throw Error(url+' '+res.status);
+  const total=+res.headers.get('content-length')||0;let got=0;
+  const counted=res.body.pipeThrough(new TransformStream({transform(c,out){got+=c.byteLength;step(total?Math.min(1,got/total):0);out.enqueue(c);}}));
+  return new Response(counted.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+function dispose(root){
+  root?.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose();for(const m of [].concat(o.material||[])){for(const v of Object.values(m))if(v?.isTexture){v.dispose();v.source?.data?.close?.();}m.dispose();}});
+}
+function prepare(root){
+  const seen=new Set();root.traverse(o=>{if(!o.isMesh)return;o.castShadow=!o.material.transparent;o.receiveShadow=true;const m=o.material;if(seen.has(m))return;seen.add(m);
+    // Tiled roofs multiply three dark colours (base, texture, vertex) and come out black; lift them to dark grey tile.
+    if(m.map&&m.vertexColors&&m.color.getHexString()==='737a70')m.color.setScalar(4);
+    if(m.isMeshStandardMaterial){if(m.metalness>.5)m.metalness=.3;if(/glass/i.test(m.name)&&!m.emissiveMap){m.userData.lit=.25+.75*(seen.size*.618%1);glass.push(m);}}
+    for(const t of [m.map])if(t)t.anisotropy=4;});
+}
+function swapLibrary(root,library,light){
+  const [x0,z0,x1,z1]=LIBRARY.box,b=new THREE.Box3(),old=[];root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh){b.setFromObject(o);if(b.min.x>x0&&b.max.x<x1&&b.min.z>z0&&b.max.z<z1)old.push(o);}});
+  for(const o of old){o.removeFromParent();o.geometry.dispose();}
+  // Its exported materials have no names, so find the window glass by its smooth surface.
+  library.traverse(o=>{if(o.isMesh&&!o.material.map&&o.material.roughness<.3)o.material.name='glass';});
+  light.flipY=false;light.channel=1;light.colorSpace=THREE.SRGBColorSpace;light.anisotropy=8;const made=new Map();
+  library.traverse(o=>{if(!o.isMesh||o.material.name==='glass'||!o.geometry.attributes.uv1)return;const s=o.material;
+    if(!made.has(s)){const m=new THREE.MeshBasicMaterial({color:s.color,map:s.map,side:s.side,lightMap:light,lightMapIntensity:LIGHT_SCALE});made.set(s,m);baked.push({material:m,color:s.color.clone()});}o.material=made.get(s);});
+  library.position.y+=.04; // The plaza would otherwise lie exactly in the paving below it and flicker.
+  root.add(library);
+}
+function castSun(){
+  const [x0,z0,x1,z1]=data.bounds,c=new THREE.Vector3((x0+x1)/2,0,(z0+z1)/2),r=Math.hypot(x1-x0,z1-z0)/2*1.02;
+  sun.target.position.copy(c);sun.position.copy(c).addScaledVector(SUN,r+400);sun.castShadow=true;sun.shadow.mapSize.setScalar(phone?2048:4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=.35;sun.shadow.radius=2;
+  Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:10,far:2*r+800});sun.shadow.camera.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;wide();
+}
+function fly(eye,target,seconds=1.8){
+  if(!seconds||still){camera.position.copy(eye);controls.target.copy(target);flight=null;controls.update();}
+  else flight={t:0,seconds,e0:camera.position.clone(),t0:controls.target.clone(),e1:eye,t1:target};
+  dirty=true;
+}
+function wide(k=1){
+  const [x0,z0,x1,z1]=data.bounds,c=new THREE.Vector3((x0+x1)/2,0,(z0+z1)/2),r=Math.hypot(x1-x0,z1-z0)/2;
+  const d=r/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/Math.min(1,Math.max(.62,camera.aspect))*.72;
+  // Haze starts behind the campus whatever the screen shape.
+  scene.fog.near=d+r*.5;scene.fog.far=d+r*3.6;
+  return [c.clone().add(new THREE.Vector3(-.5,.46,.72).normalize().multiplyScalar(d*k)),c];
+}
+const ray=new THREE.Raycaster();
+// Camera position for one building: try angles around it until no other building blocks the view.
+function shot(p,turn=0,close=1){
+  const target=new THREE.Vector3(p.x,Math.max(3,p.y-p.h*.55),p.z),top=new THREE.Vector3(p.x,p.y,p.z),d=Math.max(p.r*1.35,p.h*2.4,48)*close/Math.min(1,Math.max(.62,camera.aspect));
+  const solid=[];model.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh)solid.push(o);});let eye;
+  for(const lift of [.36,.62,.95])for(const swing of [0,.7,-.7,1.4,-1.4,2.2,-2.2,3.1]){
+    const a=-.62+turn+swing;eye=target.clone().add(new THREE.Vector3(Math.sin(a)*d,d*lift,Math.cos(a)*d));
+    const reach=eye.distanceTo(top);ray.set(eye,top.clone().sub(eye).normalize());ray.far=Math.max(5,reach-p.r*.62);
+    if(ray.intersectObjects(solid,false).length)continue;
+    ray.set(eye,new THREE.Vector3(0,1,0));ray.far=200;if(!ray.intersectObjects(solid,false).length)return [eye,target];
+  }
+  return [eye,target];
+}
+function select(p,seconds){
+  selected=p;pressed($('places'),b=>b.textContent===p?.name);label.textContent=p?.name||'';if(!p)label.hidden=true;else fly(...shot(p),seconds);dirty=true;
+}
+function stopTour(){if(!tour)return;tour=null;body.classList.remove('touring');$('caption').hidden=true;$('tour').setAttribute('aria-pressed','false');dirty=true;}
+function startTour(){
+  const hero=CAMPUSES.find(c=>c[0]===current)[2],[x0,z0,x1,z1]=data.bounds,inside=data.places.filter(p=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1&&p.h>6&&!/surroundings/i.test(p.name));
+  const first=inside.find(p=>p.name===hero)||inside[0];if(!first)return;select(null);$('drawer').hidden=true;$('list').setAttribute('aria-expanded','false');
+  const stops=[first],rest=inside.filter(p=>p!==first);while(rest.length&&stops.length<8){const l=stops.at(-1);rest.sort((a,b)=>Math.hypot(a.x-l.x,a.z-l.z)-Math.hypot(b.x-l.x,b.z-l.z));const i=rest.findIndex(p=>Math.hypot(p.x-l.x,p.z-l.z)>45);stops.push(rest.splice(Math.max(0,i),1)[0]);}
+  tour={stops,i:-1,left:0};body.classList.add('touring');$('tour').setAttribute('aria-pressed','true');
+}
+function stepTour(dt){
+  if(flight)return;tour.left-=dt;if(tour.left>0){orbitBy(dt*.07);return;}
+  if(++tour.i>=tour.stops.length){stopTour();fly(...wide(),3);return;}
+  const p=tour.stops[tour.i];$('caption').textContent=p.name;$('caption').hidden=false;tour.left=4.5;fly(...shot(p,tour.i*.7,.9),3.2);
+}
+function orbitBy(a){const v=camera.position.clone().sub(controls.target).applyAxisAngle(THREE.Object3D.DEFAULT_UP,a);camera.position.copy(controls.target).add(v);dirty=true;}
+
+// Walking: the visitor stands on the model itself, stopped by walls and carried up and down steps.
+const held=new Set(),KEYS={arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d',w:'w',a:'a',s:'s',d:'d'};
+function startWalk(){
+  if(!data||walk)return;stopTour();const hero=CAMPUSES.find(c=>c[0]===current)[2],p=selected||data.places.find(q=>q.name===hero)||data.places[0];
+  collider??=buildCollider(model,data.bounds);const feet=collider.start(p.x,p.z,Math.max(14,p.r*.55));if(!feet){fail('這裡找不到可以站的空地，請先選另一棟建築再步行。');$('retry').hidden=true;setTimeout(()=>{fail('');$('retry').hidden=false;},3500);return;}
+  select(null);flight=null;controls.enabled=false;walk={feet,yaw:Math.atan2(feet.x-p.x,feet.z-p.z),pitch:.08,drag:null};body.classList.add('walking');$('walkbar').hidden=false;$('walkbar').firstElementChild.textContent=phone?'拖曳轉頭':'WASD 或方向鍵走動，Shift 跑步，拖曳轉頭';$('pad').hidden=!phone;
+  camera.fov=62;camera.near=.15;camera.updateProjectionMatrix();renderer.domElement.focus({preventScroll:true});placeWalker();
+}
+function stopWalk(back=true){
+  if(!walk)return;const {feet}=walk;walk=null;held.clear();body.classList.remove('walking');$('walkbar').hidden=$('pad').hidden=true;camera.fov=38;camera.near=1;camera.updateProjectionMatrix();controls.enabled=true;
+  controls.target.copy(feet).setY(feet.y+2);if(back&&data)fly(...wide(),2.4);
+}
+function placeWalker(){camera.position.copy(walk.feet).setY(walk.feet.y+EYE);camera.rotation.set(walk.pitch,walk.yaw,0,'YXZ');dirty=true;}
+function stepWalk(dt){
+  const f=held.has('w')-held.has('s'),s=held.has('d')-held.has('a');if(!f&&!s)return;const v=(held.has('shift')?6.5:3)*dt/Math.hypot(f,s),sin=Math.sin(walk.yaw),cos=Math.cos(walk.yaw);
+  if(collider.move(walk.feet,(-sin*f+cos*s)*v,(-cos*f-sin*s)*v))placeWalker();
+}
+async function open(id,intro){
+  stopTour();stopWalk(false);collider=null;job?.abort();const mine=job=new AbortController(),[,name,hero]=CAMPUSES.find(c=>c[0]===id);current=id;fail('');body.classList.add('loading');
+  pressed($('campuses'),b=>b.dataset.id===id);$('campuses').querySelector(`[data-id=${id}]`).scrollIntoView({block:'nearest',inline:'center'});
+  const url=new URL(location.href);url.searchParams.set('campus',id);history.replaceState(null,'',url);document.title=name+'｜成大 3D 校園';
+  $('name').textContent=name;$('info').textContent='';$('places').replaceChildren();select(null);flight=null;
+  if(model){scene.remove(model);dispose(model);model=null;}baked=[];glass=[];data=null;dirty=true;progress('正在載入'+name,0);
+  try{
+    const withLibrary=id==='cheng-kung',files=[`./assets/founoun/${id}.glb.gz`,...(withLibrary?[LIBRARY.model]:[])],part=files.map(()=>0);
+    const [info,light,...bytes]=await Promise.all([fetch(`./data/founoun/${id}.json`,{signal:mine.signal}).then(r=>{if(!r.ok)throw Error('data '+r.status);return r.json();}),withLibrary?new THREE.TextureLoader().loadAsync(LIBRARY.light):null,
+      ...files.map((f,i)=>fetchModel(f,mine.signal,v=>{part[i]=v;if(job===mine)progress('正在載入'+name,(part[0]*4+(part[1]??part[0]))/5*.9);}))]);
+    if(job!==mine)return;progress('正在蓋房子',.93);await new Promise(r=>setTimeout(r,30));
+    const parsed=[];for(const b of bytes)parsed.push((await new GLTFLoader().parseAsync(b,'')).scene);
+    if(job!==mine){parsed.forEach(dispose);return;}
+    const root=parsed[0];root.updateMatrixWorld(true);if(parsed[1])swapLibrary(root,parsed[1],light);prepare(root);root.updateMatrixWorld(true);root.traverse(o=>{o.matrixAutoUpdate=false;});
+    model=root;data=info;scene.add(root);applyMood();castSun();progress('完成',1);body.classList.remove('loading');
+    $('info').textContent=`${info.places.length} 個地點，拖曳旋轉、滾輪或雙指縮放`;
+    for(const p of info.places){const b=document.createElement('button');b.type='button';b.textContent=p.name;b.setAttribute('aria-pressed','false');b.onclick=()=>{select(p);if(innerWidth<=760)$('list').click();};$('places').append(b);}
+    if(intro&&body.classList.contains('intro')){fly(...shot(info.places.find(p=>p.name===hero)||info.places[0],-.25,1.25),0);$('enter').disabled=false;$('load-text').textContent='';$('load').hidden=true;}
+    else arrive();
+  }catch(e){if(job!==mine)return;console.error(e);body.classList.remove('loading');fail(name+'沒有載入成功，請檢查網路後再試。');}
+}
+function arrive(){$('load').hidden=false;fly(...wide(1.7),0);fly(...wide(),2.6);}
+
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone?1.25:1.5));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+  const canvas=renderer.domElement;canvas.tabIndex=0;canvas.setAttribute('aria-label','3D 校園模型，拖曳可旋轉');view.append(canvas);
+  controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=12;controls.maxDistance=2600;
+  controls.addEventListener('start',()=>{flight=null;stopTour();});controls.addEventListener('change',()=>{dirty=true;});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('裝置暫停了 3D 畫面，請重新整理頁面。');});
+  new ResizeObserver(()=>{const w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true;}).observe(view);
+  for(const [id,name] of CAMPUSES){const b=document.createElement('button'),s=document.createElement('span');b.type='button';b.dataset.id=id;s.textContent=name;b.append(s);b.style.backgroundImage=`url(./assets/founoun/thumb-${id}.webp)`;b.onclick=()=>open(id);$('campuses').append(b);}
+  for(const b of $('moods').children)b.onclick=()=>setMood(b.dataset.mood);
+  $('enter').onclick=()=>{body.classList.remove('intro');$('load').hidden=false;fly(...wide(),3.4);canvas.focus({preventScroll:true});};
+  $('home').onclick=()=>{select(null);fly(...wide());};$('tour').onclick=()=>data&&startTour();$('retry').onclick=()=>open(current,body.classList.contains('intro'));
+  $('list').onclick=()=>{const open=$('drawer').hidden;$('drawer').hidden=!open;$('list').setAttribute('aria-expanded',String(open));};
+  $('walk').onclick=startWalk;$('leave').onclick=()=>stopWalk();
+  addEventListener('keydown',e=>{if(e.key==='Escape'){stopTour();stopWalk();}if(!walk)return;const k=KEYS[e.key.toLowerCase()];if(k){held.add(k);e.preventDefault();}if(e.key==='Shift')held.add('shift');});
+  addEventListener('keyup',e=>{held.delete(KEYS[e.key.toLowerCase()]);if(e.key==='Shift')held.delete('shift');});addEventListener('blur',()=>held.clear());
+  for(const b of $('pad').children){b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.key);e.preventDefault();});for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>held.delete(b.dataset.key));}
+  canvas.addEventListener('pointerdown',e=>{if(walk&&!walk.drag){canvas.setPointerCapture(e.pointerId);walk.drag={id:e.pointerId,x:e.clientX,y:e.clientY};}});
+  canvas.addEventListener('pointermove',e=>{const d=walk?.drag;if(d?.id!==e.pointerId||!d)return;walk.yaw+=(e.clientX-d.x)*.0045;walk.pitch=THREE.MathUtils.clamp(walk.pitch+(e.clientY-d.y)*.0045,-1.3,1.3);d.x=e.clientX;d.y=e.clientY;placeWalker();});
+  for(const n of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>{if(walk)walk.drag=null;});
+  if(document.fullscreenEnabled)$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else $('full').hidden=true;
+  let last=performance.now();const v=new THREE.Vector3();
+  renderer.setAnimationLoop(now=>{const dt=Math.min(.1,(now-last)/1000);last=now;
+    if(flight){flight.t=Math.min(1,flight.t+dt/flight.seconds);const k=flight.t**3*(flight.t*(flight.t*6-15)+10);camera.position.lerpVectors(flight.e0,flight.e1,k);controls.target.lerpVectors(flight.t0,flight.t1,k);if(flight.t===1)flight=null;dirty=true;}
+    else if(data&&body.classList.contains('intro')&&!still)orbitBy(dt*.035);
+    if(tour)stepTour(dt);if(walk)stepWalk(dt);else controls.update(dt);if(!dirty)return;dirty=false;sky.position.copy(camera.position);renderer.render(scene,camera);
+    if(selected){v.set(selected.x,selected.y+3,selected.z).project(camera);label.hidden=v.z>1;label.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,calc(-100% - 26px))`;}
+  });
+  setMood('dusk');const wanted=new URLSearchParams(location.search).get('campus');open(CAMPUSES.some(c=>c[0]===wanted)?wanted:'cheng-kung',true);
+  if(location.hostname==='127.0.0.1')window.showcase={scene,camera,controls,renderer,THREE,fly,wide,shot,setMood,sun,fill,get walk(){return walk},get collider(){return collider},held,get model(){return model},get data(){return data}};
+}

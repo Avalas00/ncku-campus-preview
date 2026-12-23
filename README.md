@@ -1,13 +1,11 @@
-# 成大校園數位雙生｜成功校區漫遊
+# 成大 3D 校園
 
-用手機或電腦直接在網頁看成功校區。計網中心、大新園、總圖書館後側、警衛室和周邊植栽都在同一張地圖裡。
+全螢幕展示頁：開場畫面、八校區切換、白天／黃昏／夜晚、運鏡導覽、建築清單，以及八校區步行（WASD／方向鍵，手機用畫面方向鍵；步行是模型視角，不代表現地可通行）。可用 `index.html?campus=kuang-fu` 直接開某一校區。
 
-- 桌機：拖曳旋轉、滾輪縮放。「步行看」可用方向鍵或 WASD；拖曳可轉頭。
-- 手機：拖曳旋轉、雙指捏合。「步行看」使用畫面方向鍵。
-- 「沿線走四處」約 358 公尺。步行只沿已檢查的模型路線，並非現地通行或無障礙判定。
-- 桌機載入完整的成功校區 Blender 幾何；手機依視野載入同一套模型。總圖補了石磚、紅磚、局部陰影，桌機另有天空玻璃反射。這是即時網頁渲染，不是 Cycles 離線渲染。
-- 其他七校區仍按原有進度呈現，八校區總覽是地理底圖，不代表細部驗收或已串成跨校步行圖。
+- 八校區模型：Founoun Dhhibi 製作，取自 Mall_Gaurd 的 `zone/dong-ning-20261204`（commit `f5a721f`）。`assets/founoun/*.glb.gz` 是無損 gzip，瀏覽器載入時解開。
+- 成功校區的總圖書館換成 `assets/scene01/` 的 Blender 模型，光影以 Blender Cycles 烘焙成 `assets/founoun/library-light.webp`。其他建築使用即時陰影，不是 Cycles 畫面。
+- 建築高度與外觀部分為估算或示意，不是實測圖。
 
-網站為 Three.js r180 靜態專案。模型清單：`data/campuses.json`、`data/native-tiles.json`。成功校區 99 個模型區塊；其中兩個大型 GLB 以原位元組分塊儲存，瀏覽器確認大小與完整性後重組。以 HTTP 伺服器開啟；不支援 file://。未包含 Blender 可編輯原檔、私人照片或即時定位串流。
+網站為 Three.js r180 靜態專案，需以 HTTP 開啟。成功校區完整 Blender 模型區塊保留在 `assets/scene01/`，清單為 `data/native-tiles.json`。
 
-八校區底圖資料 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL。
+基礎圖資 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL。Three.js 授權見 `vendor/three/LICENSE`。
