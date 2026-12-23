@@ -2,10 +2,14 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {buildCollider,EYE} from './walk.js';
+import {buildBlender} from './blender.js';
 const CAMPUSES=[['cheng-kung','成功校區','總圖書館'],['kuang-fu','光復校區','雲平大樓'],['tzu-chiang','自強校區','電機工程系館'],['li-hsing','力行校區','綠色魔法學校'],['cheng-hsing','成杏校區','成大醫院'],['ching-yeh','敬業校區','敬業三舍南棟'],['sheng-li','勝利校區','成功創新中心 旺宏館'],['dong-ning','東寧校區','東寧學生宿舍']];
-// The Blender library replaces the original one inside this box (metres, Cheng-Kung campus).
-// Its light was baked in Blender Cycles; LIGHT_SCALE undoes the 0..1 packing of that image.
-const LIBRARY={model:'./assets/founoun/library-blender.glb.gz',light:'./assets/founoun/library-light.webp',box:[30,-262,152,-125]},LIGHT_SCALE=7.670;
+// Pieces made from the owner's Blender file. `lights` is the number of light-map images. Without `cut` the
+// file is the whole campus; with it, original meshes lying inside these boxes [x0,z0,x1,z1] are replaced.
+const BLENDER={
+  'cheng-kung':{lights:5},
+  'kuang-fu':{lights:2,cut:[[-236,-140,-112,-66],[-205,-272,-128,-204],[-306,-260,-268,-220],[-225,68,-98,170],[-128,-286,-60,-202]]},
+  'tzu-chiang':{lights:2,cut:[[316,95,396,172],[332,63,386,105]]}};
 const MOODS={
   day:{top:0x3f7fb8,horizon:0xd5e6ea,land:0xb9c9b4,glow:0xfff3d6,sun:0xfff0d6,sunPower:3.3,env:.75,fill:1.5,bake:0xcfcac4,exposure:.95,lamp:0},
   dusk:{top:0x3b5a80,horizon:0xeebd98,land:0xb08f78,glow:0xffc07a,sun:0xffc898,sunPower:3.3,env:.7,fill:1.25,bake:0xdcb394,exposure:1,lamp:.35},
@@ -53,16 +57,23 @@ function prepare(root){
     if(m.isMeshStandardMaterial){if(m.metalness>.5)m.metalness=.3;if(/glass/i.test(m.name)&&!m.emissiveMap){m.userData.lit=.25+.75*(seen.size*.618%1);glass.push(m);}}
     for(const t of [m.map])if(t)t.anisotropy=4;});
 }
-function swapLibrary(root,library,light){
-  const [x0,z0,x1,z1]=LIBRARY.box,b=new THREE.Box3(),old=[];root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh){b.setFromObject(o);if(b.min.x>x0&&b.max.x<x1&&b.min.z>z0&&b.max.z<z1)old.push(o);}});
+function cut(root,boxes){
+  const b=new THREE.Box3(),old=[];root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh){b.setFromObject(o);if(boxes.some(([x0,z0,x1,z1])=>b.min.x>x0&&b.max.x<x1&&b.min.z>z0&&b.max.z<z1))old.push(o);}});
   for(const o of old){o.removeFromParent();o.geometry.dispose();}
-  // Its exported materials have no names, so find the window glass by its smooth surface.
-  library.traverse(o=>{if(o.isMesh&&!o.material.map&&o.material.roughness<.3)o.material.name='glass';});
-  light.flipY=false;light.channel=1;light.colorSpace=THREE.SRGBColorSpace;light.anisotropy=8;const made=new Map();
-  library.traverse(o=>{if(!o.isMesh||o.material.name==='glass'||!o.geometry.attributes.uv1)return;const s=o.material;
-    if(!made.has(s)){const m=new THREE.MeshBasicMaterial({color:s.color,map:s.map,side:s.side,lightMap:light,lightMapIntensity:LIGHT_SCALE});made.set(s,m);baked.push({material:m,color:s.color.clone()});}o.material=made.get(s);});
-  library.position.y+=.04; // The plaza would otherwise lie exactly in the paving below it and flicker.
-  root.add(library);
+  // Rims, roof edges and window bands are merged campus-wide: drop only their triangles over a replaced building.
+  const v=new THREE.Vector3();
+  root.traverse(o=>{
+    if(!o.isMesh||o.isInstancedMesh)return;
+    const g=o.geometry,p=g.attributes.position,count=(g.index||p).count;if(count>3000)return;
+    const at=[],top=boxes.map(()=>0);
+    for(let i=0;i<count;i+=3){
+      let x=0,y=0,z=0;for(let k=0;k<3;k++){v.fromBufferAttribute(p,g.index?g.index.getX(i+k):i+k).applyMatrix4(o.matrixWorld);x+=v.x/3;y+=v.y/3;z+=v.z/3;}
+      const b=boxes.findIndex(([x0,z0,x1,z1])=>x>x0&&x<x1&&z>z0&&z<z1);at.push(b);if(b>=0)top[b]=Math.max(top[b],y);
+    }
+    if(!top.some(y=>y>5.2))return;
+    const keep=[];at.forEach((b,i)=>{if(b<0||top[b]<=5.2)for(let k=0;k<3;k++)keep.push(g.index?g.index.getX(i*3+k):i*3+k);});
+    g.setIndex(keep);
+  });
 }
 function castSun(){
   const [x0,z0,x1,z1]=data.bounds,c=new THREE.Vector3((x0+x1)/2,0,(z0+z1)/2),r=Math.hypot(x1-x0,z1-z0)/2*1.02;
@@ -143,13 +154,15 @@ async function open(id,intro){
   $('name').textContent=name;$('info').textContent='';$('places').replaceChildren();select(null);flight=null;
   if(model){scene.remove(model);dispose(model);model=null;}baked=[];glass=[];data=null;dirty=true;progress('正在載入'+name,0);
   try{
-    const withLibrary=id==='cheng-kung',files=[`./assets/founoun/${id}.glb.gz`,...(withLibrary?[LIBRARY.model]:[])],part=files.map(()=>0);
-    const [info,light,...bytes]=await Promise.all([fetch(`./data/founoun/${id}.json`,{signal:mine.signal}).then(r=>{if(!r.ok)throw Error('data '+r.status);return r.json();}),withLibrary?new THREE.TextureLoader().loadAsync(LIBRARY.light):null,
-      ...files.map((f,i)=>fetchModel(f,mine.signal,v=>{part[i]=v;if(job===mine)progress('正在載入'+name,(part[0]*4+(part[1]??part[0]))/5*.9);}))]);
+    const extra=BLENDER[id],small=phone||renderer.capabilities.maxTextureSize<4096?'-s':'',files=[...(!extra||extra.cut?[`./assets/founoun/${id}.glb.gz`]:[]),...(extra?[`./assets/blender/${id}.bin.gz`]:[])],part=files.map(()=>0);
+    const [info,maps,...bytes]=await Promise.all([fetch(`./data/founoun/${id}.json`,{signal:mine.signal}).then(r=>{if(!r.ok)throw Error('data '+r.status);return r.json();}),
+      Promise.all(Array.from({length:extra?.lights||0},(_,i)=>new THREE.TextureLoader().loadAsync(`./assets/blender/${id}-light${i}${small}.webp`))),
+      ...files.map((f,i)=>fetchModel(f,mine.signal,v=>{part[i]=v;if(job===mine)progress('正在載入'+name,part.reduce((a,b)=>a+b)/files.length*.9);}))]);
     if(job!==mine)return;progress('正在蓋房子',.93);await new Promise(r=>setTimeout(r,30));
-    const parsed=[];for(const b of bytes)parsed.push((await new GLTFLoader().parseAsync(b,'')).scene);
-    if(job!==mine){parsed.forEach(dispose);return;}
-    const root=parsed[0];root.updateMatrixWorld(true);if(parsed[1])swapLibrary(root,parsed[1],light);prepare(root);root.updateMatrixWorld(true);root.traverse(o=>{o.matrixAutoUpdate=false;});
+    const made=extra?await buildBlender(bytes.pop(),maps):null;let root=made?.root;
+    if(bytes.length){root=(await new GLTFLoader().parseAsync(bytes[0],'')).scene;root.updateMatrixWorld(true);if(made)cut(root,extra.cut);}
+    if(job!==mine){dispose(root);if(made)dispose(made.root);return;}
+    if(bytes.length)prepare(root);if(made){baked=made.baked;glass.push(...made.glass);if(root!==made.root)root.add(made.root);}root.updateMatrixWorld(true);root.traverse(o=>{o.matrixAutoUpdate=false;});
     model=root;data=info;scene.add(root);applyMood();castSun();progress('完成',1);body.classList.remove('loading');
     $('info').textContent=`${info.places.length} 個地點，拖曳旋轉、滾輪或雙指縮放，連點地面走進去`;
     for(const p of info.places){const b=document.createElement('button');b.type='button';b.textContent=p.name;b.setAttribute('aria-pressed','false');b.onclick=()=>{select(p);if(innerWidth<=760)$('list').click();};$('places').append(b);}

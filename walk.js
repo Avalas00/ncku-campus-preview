@@ -4,9 +4,9 @@ const CELL=4,EYE=1.7,STEP=.55,BODY=.38;
 export function buildCollider(root,bounds){
   const pad=60,x0=bounds[0]-pad,z0=bounds[1]-pad,nx=Math.ceil((bounds[2]-bounds[0]+2*pad)/CELL),nz=Math.ceil((bounds[3]-bounds[1]+2*pad)/CELL),meshes=[];let total=0;
   // Leaves are the non-indexed or see-through meshes; people can walk under and through those.
-  root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.geometry.index||o.material.alphaTest>0||(o.material.transparent&&o.material.name!=='glass'))return;meshes.push(o);total+=o.geometry.index.count/3;});
+  root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.leaf||!o.geometry.index||o.material.alphaTest>0||(o.material.transparent&&o.material.name!=='glass'))return;meshes.push(o);total+=o.geometry.index.count/3;});
   // Repeated street objects (scooters, bicycles, bollards) count as plain boxes.
-  const boxes=[],box=new THREE.Box3(),m4=new THREE.Matrix4();root.traverse(o=>{if(!o.isInstancedMesh||!o.geometry.index)return;o.geometry.computeBoundingBox();
+  const boxes=[],box=new THREE.Box3(),m4=new THREE.Matrix4();root.traverse(o=>{if(!o.isInstancedMesh||!o.geometry.index||o.userData.leaf)return;o.geometry.computeBoundingBox();
     for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);box.copy(o.geometry.boundingBox).applyMatrix4(m4.premultiply(o.matrixWorld));if(box.min.y<.9&&box.max.y>.75&&box.max.x-box.min.x<3&&box.max.z-box.min.z<3)boxes.push(box.clone());}});
   total+=boxes.length*10;
   const T=new Float32Array(total*9),v=new THREE.Vector3(),count=new Uint32Array(nx*nz+1);let n=0;
