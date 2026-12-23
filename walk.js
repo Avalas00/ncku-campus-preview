@@ -1,12 +1,18 @@
 import * as THREE from 'three';
-const CELL=4,EYE=1.65,STEP=.55,BODY=.38;
+const CELL=4,EYE=1.7,STEP=.55,BODY=.38;
 // Solid triangles of one campus, sorted into 4 m cells so walking only tests what is close by.
 export function buildCollider(root,bounds){
   const pad=60,x0=bounds[0]-pad,z0=bounds[1]-pad,nx=Math.ceil((bounds[2]-bounds[0]+2*pad)/CELL),nz=Math.ceil((bounds[3]-bounds[1]+2*pad)/CELL),meshes=[];let total=0;
   // Leaves are the non-indexed or see-through meshes; people can walk under and through those.
   root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.geometry.index||o.material.alphaTest>0||(o.material.transparent&&o.material.name!=='glass'))return;meshes.push(o);total+=o.geometry.index.count/3;});
+  // Repeated street objects (scooters, bicycles, bollards) count as plain boxes.
+  const boxes=[],box=new THREE.Box3(),m4=new THREE.Matrix4();root.traverse(o=>{if(!o.isInstancedMesh||!o.geometry.index)return;o.geometry.computeBoundingBox();
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);box.copy(o.geometry.boundingBox).applyMatrix4(m4.premultiply(o.matrixWorld));if(box.min.y<.9&&box.max.y>.75&&box.max.x-box.min.x<3&&box.max.z-box.min.z<3)boxes.push(box.clone());}});
+  total+=boxes.length*10;
   const T=new Float32Array(total*9),v=new THREE.Vector3(),count=new Uint32Array(nx*nz+1);let n=0;
   for(const o of meshes){const p=o.geometry.attributes.position,ix=o.geometry.index;for(let i=0;i<ix.count;i++){v.fromBufferAttribute(p,ix.getX(i)).applyMatrix4(o.matrixWorld);T[n++]=v.x;T[n++]=v.y;T[n++]=v.z;}}
+  for(const {min:a,max:b} of boxes){const q=(...c)=>{for(const i of [0,1,2,0,2,3]){T[n++]=c[i][0];T[n++]=c[i][1];T[n++]=c[i][2];}},c=[[a.x,a.z],[b.x,a.z],[b.x,b.z],[a.x,b.z]];
+    c.forEach((p,i)=>{const r=c[(i+1)%4];q([p[0],a.y,p[1]],[r[0],a.y,r[1]],[r[0],b.y,r[1]],[p[0],b.y,p[1]]);});q(...c.map(p=>[p[0],b.y,p[1]]));}
   const cells=(t,fn)=>{const k=t*9,cx=a=>Math.floor((a-x0)/CELL),cz=a=>Math.floor((a-z0)/CELL);
     const a0=Math.max(0,cx(Math.min(T[k],T[k+3],T[k+6]))),a1=Math.min(nx-1,cx(Math.max(T[k],T[k+3],T[k+6]))),b0=Math.max(0,cz(Math.min(T[k+2],T[k+5],T[k+8]))),b1=Math.min(nz-1,cz(Math.max(T[k+2],T[k+5],T[k+8])));
     for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++)fn(b*nx+a);};

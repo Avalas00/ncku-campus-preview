@@ -107,26 +107,34 @@ function startTour(){
 function stepTour(dt){
   if(flight)return;tour.left-=dt;if(tour.left>0){orbitBy(dt*.07);return;}
   if(++tour.i>=tour.stops.length){stopTour();fly(...wide(),3);return;}
-  const p=tour.stops[tour.i];$('caption').textContent=p.name;$('caption').hidden=false;tour.left=4.5;fly(...shot(p,tour.i*.7,.9),3.2);
+  const p=tour.stops[tour.i];$('caption').textContent=p.name;$('caption').hidden=false;tour.left=3;fly(...shot(p,tour.i*.7,.9),2.2);
 }
 function orbitBy(a){const v=camera.position.clone().sub(controls.target).applyAxisAngle(THREE.Object3D.DEFAULT_UP,a);camera.position.copy(controls.target).add(v);dirty=true;}
 
 // Walking: the visitor stands on the model itself, stopped by walls and carried up and down steps.
-const held=new Set(),KEYS={arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d',w:'w',a:'a',s:'s',d:'d'};
-function startWalk(){
+const held=new Set(),KEYS={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowDown:'s',ArrowLeft:'left',ArrowRight:'right',KeyQ:'left',KeyE:'right',ShiftLeft:'shift',ShiftRight:'shift'},stick={x:0,y:0,id:null};
+// `at` is an optional ground point to start from; otherwise start in front of the selected or best-known building.
+function startWalk(at){
   if(!data||walk)return;stopTour();const hero=CAMPUSES.find(c=>c[0]===current)[2],p=selected||data.places.find(q=>q.name===hero)||data.places[0];
-  collider??=buildCollider(model,data.bounds);const feet=collider.start(p.x,p.z,Math.max(14,p.r*.55));if(!feet){fail('這裡找不到可以站的空地，請先選另一棟建築再步行。');$('retry').hidden=true;setTimeout(()=>{fail('');$('retry').hidden=false;},3500);return;}
-  select(null);flight=null;controls.enabled=false;walk={feet,yaw:Math.atan2(feet.x-p.x,feet.z-p.z),pitch:.08,drag:null};body.classList.add('walking');$('walkbar').hidden=false;$('walkbar').firstElementChild.textContent=phone?'拖曳轉頭':'WASD 或方向鍵走動，Shift 跑步，拖曳轉頭';$('pad').hidden=!phone;
+  collider??=buildCollider(model,data.bounds);const feet=at?collider.start(at.x,at.z,0):collider.start(p.x,p.z,Math.max(14,p.r*.55));if(!feet){fail('這裡找不到可以站的空地，請先選另一棟建築再步行。');$('retry').hidden=true;setTimeout(()=>{fail('');$('retry').hidden=false;},3500);return;}
+  select(null);flight=null;controls.enabled=false;walk={feet,yaw:at?Math.atan2(camera.position.x-feet.x,camera.position.z-feet.z):Math.atan2(feet.x-p.x,feet.z-p.z),pitch:.06,drag:null,vx:0,vz:0,y:feet.y};body.classList.add('walking');$('walkbar').hidden=false;$('walkbar').firstElementChild.textContent=phone?'搖桿走動，滑動畫面轉頭':'WASD 走動，Shift 跑步，點一下畫面用滑鼠轉頭';$('stick').hidden=!phone;
   camera.fov=62;camera.near=.15;camera.updateProjectionMatrix();renderer.domElement.focus({preventScroll:true});placeWalker();
 }
 function stopWalk(back=true){
-  if(!walk)return;const {feet}=walk;walk=null;held.clear();body.classList.remove('walking');$('walkbar').hidden=$('pad').hidden=true;camera.fov=38;camera.near=1;camera.updateProjectionMatrix();controls.enabled=true;
+  if(!walk)return;const {feet}=walk;walk=null;held.clear();setStick(0,0);if(document.pointerLockElement)document.exitPointerLock();body.classList.remove('walking');$('walkbar').hidden=$('stick').hidden=true;camera.fov=38;camera.near=1;camera.updateProjectionMatrix();controls.enabled=true;
   controls.target.copy(feet).setY(feet.y+2);if(back&&data)fly(...wide(),2.4);
 }
-function placeWalker(){camera.position.copy(walk.feet).setY(walk.feet.y+EYE);camera.rotation.set(walk.pitch,walk.yaw,0,'YXZ');dirty=true;}
+function placeWalker(){camera.position.copy(walk.feet).setY(walk.y+EYE);camera.rotation.set(walk.pitch,walk.yaw,0,'YXZ');dirty=true;}
+function look(dx,dy,k){walk.yaw-=dx*k;walk.pitch=THREE.MathUtils.clamp(walk.pitch-dy*k,-1.3,1.3);placeWalker();}
+function setStick(x,y){const l=Math.hypot(x,y),k=l>1?1/l:1;stick.x=x*k;stick.y=y*k;$('stick').firstElementChild.style.transform=`translate(${stick.x*38}px,${stick.y*38}px)`;$('stick').classList.toggle('run',l>.92);}
 function stepWalk(dt){
-  const f=held.has('w')-held.has('s'),s=held.has('d')-held.has('a');if(!f&&!s)return;const v=(held.has('shift')?6.5:3)*dt/Math.hypot(f,s),sin=Math.sin(walk.yaw),cos=Math.cos(walk.yaw);
-  if(collider.move(walk.feet,(-sin*f+cos*s)*v,(-cos*f-sin*s)*v))placeWalker();
+  const turn=held.has('right')-held.has('left');if(turn)look(turn*dt,0,1.9);
+  let f=held.has('w')-held.has('s')-stick.y,s=held.has('d')-held.has('a')+stick.x;const l=Math.hypot(f,s);if(l>1){f/=l;s/=l;}
+  const v=held.has('shift')||Math.hypot(stick.x,stick.y)>.92?11:5,sin=Math.sin(walk.yaw),cos=Math.cos(walk.yaw),ease=1-Math.exp(-dt*11);
+  walk.vx+=((-sin*f+cos*s)*v-walk.vx)*ease;walk.vz+=((-cos*f-sin*s)*v-walk.vz)*ease;const go=Math.hypot(walk.vx,walk.vz)*dt;
+  // Short steps, so running at a low frame rate cannot jump over a stair or through a thin wall.
+  if(go>1e-4)for(let i=0,n=Math.ceil(go/.15);i<n;i++)if(!collider.move(walk.feet,walk.vx*dt/n,walk.vz*dt/n)){walk.vx=walk.vz=0;break;}
+  const rise=walk.feet.y-walk.y;walk.y=Math.abs(rise)<.002?walk.feet.y:walk.y+rise*(1-Math.exp(-dt*14));if(go>1e-4||rise)placeWalker();
 }
 async function open(id,intro){
   stopTour();stopWalk(false);collider=null;job?.abort();const mine=job=new AbortController(),[,name,hero]=CAMPUSES.find(c=>c[0]===id);current=id;fail('');body.classList.add('loading');
@@ -143,7 +151,7 @@ async function open(id,intro){
     if(job!==mine){parsed.forEach(dispose);return;}
     const root=parsed[0];root.updateMatrixWorld(true);if(parsed[1])swapLibrary(root,parsed[1],light);prepare(root);root.updateMatrixWorld(true);root.traverse(o=>{o.matrixAutoUpdate=false;});
     model=root;data=info;scene.add(root);applyMood();castSun();progress('完成',1);body.classList.remove('loading');
-    $('info').textContent=`${info.places.length} 個地點，拖曳旋轉、滾輪或雙指縮放`;
+    $('info').textContent=`${info.places.length} 個地點，拖曳旋轉、滾輪或雙指縮放，連點地面走進去`;
     for(const p of info.places){const b=document.createElement('button');b.type='button';b.textContent=p.name;b.setAttribute('aria-pressed','false');b.onclick=()=>{select(p);if(innerWidth<=760)$('list').click();};$('places').append(b);}
     if(intro&&body.classList.contains('intro')){fly(...shot(info.places.find(p=>p.name===hero)||info.places[0],-.25,1.25),0);$('enter').disabled=false;$('load-text').textContent='';$('load').hidden=true;}
     else arrive();
@@ -154,7 +162,7 @@ function arrive(){$('load').hidden=false;fly(...wide(1.7),0);fly(...wide(),2.6);
 if(renderer){
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,phone?1.25:1.5));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
   const canvas=renderer.domElement;canvas.tabIndex=0;canvas.setAttribute('aria-label','3D 校園模型，拖曳可旋轉');view.append(canvas);
-  controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=12;controls.maxDistance=2600;
+  controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.09;controls.zoomToCursor=true;controls.zoomSpeed=1.4;controls.screenSpacePanning=false;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=12;controls.maxDistance=2600;
   controls.addEventListener('start',()=>{flight=null;stopTour();});controls.addEventListener('change',()=>{dirty=true;});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('裝置暫停了 3D 畫面，請重新整理頁面。');});
   new ResizeObserver(()=>{const w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true;}).observe(view);
@@ -163,13 +171,18 @@ if(renderer){
   $('enter').onclick=()=>{body.classList.remove('intro');$('load').hidden=false;fly(...wide(),3.4);canvas.focus({preventScroll:true});};
   $('home').onclick=()=>{select(null);fly(...wide());};$('tour').onclick=()=>data&&startTour();$('retry').onclick=()=>open(current,body.classList.contains('intro'));
   $('list').onclick=()=>{const open=$('drawer').hidden;$('drawer').hidden=!open;$('list').setAttribute('aria-expanded',String(open));};
-  $('walk').onclick=startWalk;$('leave').onclick=()=>stopWalk();
-  addEventListener('keydown',e=>{if(e.key==='Escape'){stopTour();stopWalk();}if(!walk)return;const k=KEYS[e.key.toLowerCase()];if(k){held.add(k);e.preventDefault();}if(e.key==='Shift')held.add('shift');});
-  addEventListener('keyup',e=>{held.delete(KEYS[e.key.toLowerCase()]);if(e.key==='Shift')held.delete('shift');});addEventListener('blur',()=>held.clear());
-  for(const b of $('pad').children){b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.key);e.preventDefault();});for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>held.delete(b.dataset.key));}
-  canvas.addEventListener('pointerdown',e=>{if(walk&&!walk.drag){canvas.setPointerCapture(e.pointerId);walk.drag={id:e.pointerId,x:e.clientX,y:e.clientY};}});
-  canvas.addEventListener('pointermove',e=>{const d=walk?.drag;if(d?.id!==e.pointerId||!d)return;walk.yaw+=(e.clientX-d.x)*.0045;walk.pitch=THREE.MathUtils.clamp(walk.pitch+(e.clientY-d.y)*.0045,-1.3,1.3);d.x=e.clientX;d.y=e.clientY;placeWalker();});
-  for(const n of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>{if(walk)walk.drag=null;});
+  $('walk').onclick=()=>startWalk();$('leave').onclick=()=>stopWalk();
+  // Key positions (e.code), so walking also works while a Chinese input method is on.
+  addEventListener('keydown',e=>{if(e.code==='Escape'){stopTour();stopWalk();}const k=KEYS[e.code];if(walk&&k&&!e.ctrlKey&&!e.metaKey&&!e.altKey){held.add(k);e.preventDefault();}});
+  addEventListener('keyup',e=>held.delete(KEYS[e.code]));addEventListener('blur',()=>held.clear());
+  const pad=$('stick'),push=e=>{const r=pad.getBoundingClientRect();setStick((e.clientX-r.left-r.width/2)/46,(e.clientY-r.top-r.height/2)/46);};
+  pad.addEventListener('pointerdown',e=>{if(stick.id!==null)return;stick.id=e.pointerId;pad.setPointerCapture(e.pointerId);push(e);e.preventDefault();});pad.addEventListener('pointermove',e=>{if(e.pointerId===stick.id)push(e);});
+  for(const n of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(n,e=>{if(e.pointerId===stick.id){stick.id=null;setStick(0,0);}});
+  canvas.addEventListener('pointerdown',e=>{if(!walk||walk.drag)return;if(e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch?.(()=>{});walk.drag={id:e.pointerId,x:e.clientX,y:e.clientY};if(e.pointerType!=='mouse')canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(!walk)return;if(document.pointerLockElement===canvas){look(e.movementX,e.movementY,.0022);return;}const d=walk.drag;if(d?.id!==e.pointerId)return;look(e.clientX-d.x,e.clientY-d.y,.005);d.x=e.clientX;d.y=e.clientY;});
+  for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,e=>{if(walk?.drag?.id===e.pointerId)walk.drag=null;});
+  // Double-click (or double-tap) the ground in the overview to stand there.
+  canvas.addEventListener('dblclick',e=>{if(walk||!data||body.classList.contains('intro'))return;const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);const h=ray.intersectObject(model,true)[0];if(h)startWalk(h.point);});
   if(document.fullscreenEnabled)$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else $('full').hidden=true;
   let last=performance.now();const v=new THREE.Vector3();
   renderer.setAnimationLoop(now=>{const dt=Math.min(.1,(now-last)/1000);last=now;
