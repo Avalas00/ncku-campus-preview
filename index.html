@@ -8,8 +8,10 @@
 <aside class="hud" id="drawer" hidden><h3>前往建築</h3><div id="places"></div></aside>
 <p id="caption" aria-live="polite" hidden></p>
 <div id="stick" hidden role="application" aria-label="移動搖桿"><i></i></div>
+<canvas id="mini" width="300" height="300" hidden role="button" tabindex="0" aria-label="打開大地圖"></canvas>
+<div id="atlas" hidden role="dialog" aria-label="成大大地圖"><div id="atlas-head"><p>點一下地圖，就從那裡開始走</p><button type="button" id="atlas-close">關閉</button></div><div id="atlas-map"><img id="atlas-pic" src="./assets/world/map.webp" alt="八個校區的俯視圖" decoding="async"><div id="atlas-names" aria-hidden="true"></div><i id="atlas-me" hidden></i></div></div>
 <div id="walkbar" hidden><span></span><button type="button" id="leave">離開步行</button></div>
-<footer class="hud"><div class="group" id="tools"><button type="button" id="tour" aria-pressed="false">運鏡導覽</button><button type="button" id="list" aria-expanded="false" aria-controls="drawer">建築</button><button type="button" id="home">看全區</button><button type="button" id="full">全螢幕</button><button type="button" id="walk" aria-pressed="false">步行</button></div>
+<footer class="hud"><div class="group" id="tools"><button type="button" id="tour" aria-pressed="false">運鏡導覽</button><button type="button" id="list" aria-expanded="false" aria-controls="drawer">建築</button><button type="button" id="home">看全區</button><button type="button" id="map">大地圖</button><button type="button" id="full">全螢幕</button><button type="button" id="walk" aria-pressed="false">步行</button></div>
 <div id="campuses" role="group" aria-label="選擇校區"></div>
 <p class="credit">建築高度與外觀部分為估算或示意。基礎圖資 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）</p></footer>
 <div id="status" role="alert" hidden><p id="status-text"></p><button type="button" id="retry">重新載入</button></div>

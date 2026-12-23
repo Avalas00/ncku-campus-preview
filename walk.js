@@ -32,6 +32,10 @@ export function buildCollider(root,bounds){
       if(ray.intersectTriangle(A.fromArray(T,k),B.fromArray(T,k+3),C.fromArray(T,k+6),false,hit)&&hit.distanceTo(ray.origin)<len)return true;}
     return false;
   }
+  return {floor,blocked};
+}
+// Standing and moving on one collider, or on several joined ones.
+export function buildWalker({floor,blocked}){
   function free(x,z,feet,dx,dz,len){return !blocked(x,feet+.7,z,dx,dz,len)&&!blocked(x,feet+1.5,z,dx,dz,len);}
   return {
     // Outdoor standing place nearest to (x,z), at least `gap` metres away from it.
