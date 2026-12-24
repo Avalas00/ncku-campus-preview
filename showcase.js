@@ -3,20 +3,20 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {buildCollider,buildWalker,EYE} from './walk.js';
 import {loadWorld,split} from './world.js';
-import {buildBlender} from './blender.js';
+import {buildBlender,dressLight} from './blender.js';
 const CAMPUSES=[['cheng-kung','成功校區','總圖書館'],['kuang-fu','光復校區','雲平大樓'],['tzu-chiang','自強校區','電機工程系館'],['li-hsing','力行校區','綠色魔法學校'],['cheng-hsing','成杏校區','成大醫院'],['ching-yeh','敬業校區','敬業三舍南棟'],['sheng-li','勝利校區','成功創新中心 旺宏館'],['dong-ning','東寧校區','東寧學生宿舍']];
 // Campuses with buildings drawn from a per-building survey (assets/survey), which replace the plain blocks.
-const SURVEY=['cheng-kung','kuang-fu','ching-yeh','sheng-li','cheng-hsing','dong-ning','li-hsing'];
+const SURVEY=['kuang-fu','ching-yeh','sheng-li','cheng-hsing','dong-ning','li-hsing'];
 // Pieces made from the owner's Blender file. `lights` is the number of light-map images. Without `cut` the
 // file is the whole campus; with it, original meshes lying inside these boxes [x0,z0,x1,z1] are replaced.
 const BLENDER={
-  'cheng-kung':{lights:5,carve:[[[-63.1,28.8],[-1.3,33.9],[4.6,-37.9],[-57.2,-43.0]],[[-60,-79],[-38,-79],[-38,-58],[-60,-58]]]},
+  'cheng-kung':{lights:7,moods:true},
   'kuang-fu':{lights:2,cut:[[-205,-272,-128,-204],[-306,-260,-268,-220],[-335,-255,-306,-224]]},
   'tzu-chiang':{lights:2,cut:[[316,95,396,172],[332,63,386,105]]}};
 const MOODS={
-  day:{top:0x3f7fb8,horizon:0xd5e6ea,land:0xb9c9b4,glow:0xfff3d6,sun:0xfff0d6,sunPower:3.3,env:.75,fill:1.5,bake:0xcfcac4,exposure:.95,lamp:0},
-  dusk:{top:0x3b5a80,horizon:0xeebd98,land:0xb08f78,glow:0xffc07a,sun:0xffc898,sunPower:3.3,env:.7,fill:1.25,bake:0xdcb394,exposure:1,lamp:.35},
-  night:{top:0x0a1630,horizon:0x2c4464,land:0x172637,glow:0x4a6288,sun:0x9db8ff,sunPower:.7,env:.6,fill:.75,bake:0x55688f,exposure:1.1,lamp:1.5}};
+  day:{top:0x3f7fb8,horizon:0xd5e6ea,land:0xb9c9b4,glow:0xfff3d6,sun:0xfff0d6,sunPower:3.3,env:.75,fill:1.5,bake:0xcfcac4,gain:1.25,at:[-.50,.72,.48],exposure:.95,lamp:0},
+  dusk:{top:0x3b5a80,horizon:0xeebd98,land:0xb08f78,glow:0xffc07a,sun:0xffc898,sunPower:3.3,env:.7,fill:1.25,bake:0xdcb394,gain:1.15,at:[-.84,.24,.49],exposure:1,lamp:.35},
+  night:{top:0x0a1630,horizon:0x2c4464,land:0x172637,glow:0x4a6288,sun:0x9db8ff,sunPower:.7,env:.6,fill:.75,bake:0x55688f,gain:3.2,at:[.45,.70,-.55],exposure:1.1,lamp:1.5}};
 const $=id=>document.getElementById(id),body=document.body,view=$('view'),label=$('label');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=matchMedia('(pointer: coarse) and (max-width: 900px)').matches;
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,1,9000),SUN=new THREE.Vector3(-.55,.62,.56).normalize();
@@ -38,13 +38,34 @@ const fill=new THREE.HemisphereLight(0xe9f2ff,0x8a7f62,1),sun=new THREE.Directio
 
 function setMood(id){
   mood=id;const m=MOODS[id],u=sky.material.uniforms;u.top.value.set(m.top);u.horizon.value.set(m.horizon);u.glow.value.set(m.glow);scene.fog.color.set(m.horizon);ground.material.color.set(m.land);
+  SUN.fromArray(m.at).normalize();if(trip)trip.stale=true;else if(data&&tiles.size)castSun(null,true);
   sun.color.set(m.sun);sun.intensity=m.sunPower;fill.intensity=m.fill;renderer.toneMappingExposure=m.exposure;scene.environmentIntensity=m.env;
   const only=new THREE.Scene(),copy=sky.clone();only.add(copy);const pm=new THREE.PMREMGenerator(renderer),rt=pm.fromScene(only,0,1,9000);pm.dispose();envRT?.dispose();envRT=rt;scene.environment=rt.texture;
   applyMood();pressed($('moods'),b=>b.dataset.mood===id);dirty=true;
 }
 function applyMood(){
-  const tint=new THREE.Color(MOODS[mood].bake);for(const t of tiles.values())for(const b of t.baked)b.material.color.copy(b.color).multiply(tint);
-  for(const t of tiles.values())for(const g of t.glass){g.emissive.set(0xffb866);g.emissiveIntensity=MOODS[mood].lamp*g.userData.lit;}
+  const m=MOODS[mood],tint=new THREE.Color(m.bake);
+  for(const t of tiles.values()){
+    // Campuses with one set of light images are tinted; those with a set for each time of day swap images.
+    if(!t.scales)for(const b of t.baked)b.material.color.copy(b.color).multiply(tint);else if(t.lights[mood])relight(t);else fetchLight(t,mood);
+    for(const g of t.glass){g.emissive.set(0xffb866);g.emissiveIntensity=m.lamp*g.userData.lit;}
+    for(const o of t.lamps){o.visible=m.lamp>0;o.material.uniforms.power.value=mood==='night'?1:.7;}
+  }
+}
+// Window panes mirror a picture of the campus itself, taken once from the middle of the lawn for each time of day.
+let mirrorRT;
+function mirror(t){
+  if(!t.scales||!t.glass.length)return;const pm=new THREE.PMREMGenerator(renderer),old=mirrorRT,fog=scene.fog;scene.fog=null;for(const g of t.glass)g.envMap=null;
+  mirrorRT=pm.fromScene(scene,0,1,3000,{size:phone?128:256,position:new THREE.Vector3(108,9,-100)});pm.dispose();old?.dispose();scene.fog=fog;
+  for(const g of t.glass){g.envMap=mirrorRT.texture;g.roughness=.06;g.metalness=.55;g.envMapIntensity=1.25;g.needsUpdate=true;}dirty=true;
+}
+function relight(t){for(const b of t.baked){b.material.lightMap=t.lights[mood][b.slot];b.material.lightMapIntensity=t.scales[mood]*Math.PI;b.material.color.copy(b.color).multiplyScalar(MOODS[mood].gain);}clearTimeout(t.later);t.later=setTimeout(()=>{if(tiles.get(t.id)===t)mirror(t);},80);dirty=true;}
+async function fetchLight(t,id){
+  if(t.busy===id)return;t.busy=id;
+  try{const maps=await Promise.all(t.lights[Object.keys(t.lights)[0]].map((_,i)=>new THREE.TextureLoader().loadAsync(`./assets/blender/${t.id}-${id}${i}${t.small}.webp`)));maps.forEach(dressLight);
+    if(!tiles.has(t.id)||tiles.get(t.id)!==t){maps.forEach(x=>x.dispose());return;}
+    t.lights[id]=maps;if(mood===id){const old=t.lights;relight(t);if(phone)for(const k of Object.keys(old))if(k!==id){old[k].forEach(x=>x.dispose());delete old[k];}}
+  }catch(e){console.warn('light',e);}finally{if(t.busy===id)t.busy=null;}
 }
 // Models are gzip-compressed (about a quarter of the size) and unpacked in the browser.
 async function fetchModel(url,signal,step){
@@ -94,19 +115,10 @@ function cut(root,areas){
   });
   for(const o of old){o.removeFromParent();o.geometry.dispose();}
 }
-// Clears the ground inside these outlines of a baked campus, for a better building to stand there.
-function carve(root,areas){
-  const v=new THREE.Vector3(),m=new THREE.Matrix4(),none=new THREE.Matrix4().makeScale(0,0,0),inside=(x,z)=>areas.some(p=>{let q=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [ax,az]=p[i],[bx,bz]=p[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)q=!q;}return q;});
-  root.traverse(o=>{if(!o.isMesh)return;
-    if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);const e=m.premultiply(o.matrixWorld).elements;if(inside(e[12],e[14]))o.setMatrixAt(i,none);}return;}
-    const p=o.geometry.attributes.position,ix=o.geometry.index,keep=[];
-    for(let i=0;i<ix.count;i+=3){let x=0,y=0,z=0;for(let k=0;k<3;k++){v.fromBufferAttribute(p,ix.getX(i+k)).applyMatrix4(o.matrixWorld);x+=v.x/3;y+=v.y/3;z+=v.z/3;}if(y<.3||!inside(x,z))keep.push(ix.getX(i),ix.getX(i+1),ix.getX(i+2));}
-    if(keep.length<ix.count)o.geometry.setIndex(keep);});
-}
-function castSun(at){
+function castSun(at,stay){
   const [x0,z0,x1,z1]=data.bounds,c=at?at.clone().setY(0):new THREE.Vector3((x0+x1)/2,0,(z0+z1)/2),r=at?(phone?130:210):Math.hypot(x1-x0,z1-z0)/2*1.02;
   sun.target.position.copy(c);sun.position.copy(c).addScaledVector(SUN,r+400);sun.castShadow=true;sun.shadow.mapSize.setScalar(phone?2048:4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=.35;sun.shadow.radius=2;
-  Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:10,far:2*r+800});sun.shadow.camera.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;if(!at)wide();
+  Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:10,far:2*r+800});sun.shadow.camera.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;if(!at&&!stay)wide();
 }
 function fly(eye,target,seconds=1.8){
   if(!seconds||still){camera.position.copy(eye);controls.target.copy(target);flight=null;controls.update();}
@@ -215,25 +227,25 @@ function travel(x,z){
 
 // Downloads and builds one campus. Nothing is shown until show() adds it to the scene.
 async function loadTile(id,signal,step=()=>{},building=()=>{}){
-  const extra=BLENDER[id],small=phone||renderer.capabilities.maxTextureSize<4096?'-s':'',detailed=SURVEY.includes(id),files=[...(!extra||extra.cut?[`./assets/founoun/${id}.glb.gz`]:[]),...(detailed?[`./assets/survey/${id}.glb.gz`]:[]),...(extra?[`./assets/blender/${id}.bin.gz`]:[])],part=files.map(()=>0);
+  const bornIn=mood,extra=BLENDER[id],small=phone||renderer.capabilities.maxTextureSize<4096?'-s':'',detailed=SURVEY.includes(id),files=[...(!extra||extra.cut?[`./assets/founoun/${id}.glb.gz`]:[]),...(detailed?[`./assets/survey/${id}.glb.gz`]:[]),...(extra?[`./assets/blender/${id}.bin.gz`]:[])],part=files.map(()=>0);
   const [info,maps,,...bytes]=await Promise.all([fetch(`./data/founoun/${id}.json`,{signal}).then(r=>{if(!r.ok)throw Error('data '+r.status);return r.json();}),
-    Promise.all(Array.from({length:extra?.lights||0},(_,i)=>new THREE.TextureLoader().loadAsync(`./assets/blender/${id}-light${i}${small}.webp`))),
+    Promise.all(Array.from({length:extra?.lights||0},(_,i)=>new THREE.TextureLoader().loadAsync(`./assets/blender/${id}-${extra.moods?mood:'light'}${i}${small}.webp`))),
     loadWorld.job??=loadWorld().then(w=>world=w,e=>{console.warn('joined map unavailable',e);loadWorld.job=undefined;}),
     ...files.map((f,i)=>fetchModel(f,signal,v=>{part[i]=v;step(part.reduce((a,b)=>a+b)/files.length);}))]);
   signal.throwIfAborted();building();await new Promise(r=>setTimeout(r,30));
-  const made=extra?await buildBlender(bytes.pop(),maps):null,glass=[];let root=made?.root;
-  if(bytes.length&&extra?.carve){root.updateMatrixWorld(true);carve(root,extra.carve);const add=(await new GLTFLoader().parseAsync(bytes[0],'')).scene;prepare(add,glass);root.add(add);}
-  else if(bytes.length){root=(await new GLTFLoader().parseAsync(bytes[0],'')).scene;root.updateMatrixWorld(true);
+  const made=extra?await buildBlender(bytes.pop(),maps,phone):null,glass=[];let root=made?.root;
+  if(bytes.length){root=(await new GLTFLoader().parseAsync(bytes[0],'')).scene;root.updateMatrixWorld(true);
     const add=detailed?(await new GLTFLoader().parseAsync(bytes[1],'')).scene:null,areas=(extra?.cut||[]).map(([x0,z0,x1,z1])=>Object.assign([[x0,z0],[x1,z0],[x1,z1],[x0,z1]],{box:true}));
     add?.traverse(o=>{if(o.userData.cut)areas.push(...o.userData.cut);});if(areas.length)cut(root,areas);if(add)root.add(add);prepare(root,glass);
   }
   if(made){glass.push(...made.glass);if(root!==made.root)root.add(made.root);}
   if(signal.aborted){dispose(root);signal.throwIfAborted();}
   root.updateMatrixWorld(true);split(root);root.traverse(o=>{o.matrixAutoUpdate=false;});world?.share(root,id);
-  return {id,root,info,baked:made?.baked||[],glass};
+  const lamps=[];root.traverse(o=>{if(o.userData.lamps)lamps.push(o);});
+  return {id,root,info,baked:made?.baked||[],glass,lamps,scales:made?.scales,lights:{[bornIn]:maps},small};
 }
 function show(t){tiles.set(t.id,t);scene.add(t.root);applyMood();}
-function drop(id){const t=tiles.get(id);if(!t)return;tiles.delete(id);scene.remove(t.root);dispose(t.root);dirty=true;}
+function drop(id){const t=tiles.get(id);if(!t)return;if(t.scales)for(const l of Object.values(t.lights))l.forEach(x=>x.dispose());tiles.delete(id);scene.remove(t.root);dispose(t.root);dirty=true;}
 const solid=t=>t.solid??=buildCollider(t.root,t.info.bounds);
 // Puts the name, list and address of a campus on screen.
 function announce(id){

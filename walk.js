@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-const CELL=4,EYE=1.7,STEP=.55,BODY=.38;
+const CELL=4,EYE=2.15,STEP=.55,BODY=.38;
 // Solid triangles of one campus, sorted into 4 m cells so walking only tests what is close by.
 export function buildCollider(root,bounds){
   const pad=60,x0=bounds[0]-pad,z0=bounds[1]-pad,nx=Math.ceil((bounds[2]-bounds[0]+2*pad)/CELL),nz=Math.ceil((bounds[3]-bounds[1]+2*pad)/CELL),meshes=[];let total=0;
